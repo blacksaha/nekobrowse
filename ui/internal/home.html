@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; object-src 'none'; base-uri 'none';">
+<link rel="stylesheet" href="neko.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  .home { width: min(640px, 90vw); text-align: center; padding-bottom: 10vh; }
+  .logo { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .logo span { color: var(--accent); }
+  .tag { color: var(--muted); margin-bottom: 22px; }
+  .search { display: flex; gap: 8px; }
+  .search input { flex: 1; padding: 12px 14px; border-radius: 12px; font-size: 15px; }
+  .search button {
+    border: 0; border-radius: 12px; padding: 0 18px;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 14px;
+  }
+  .sites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; }
+  .site {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 14px 8px; border-radius: 12px; color: inherit;
+    background: var(--bg-2); border: 1px solid var(--border);
+    cursor: pointer; overflow: hidden;
+  }
+  .site:hover { background: var(--bg-3); text-decoration: none; }
+  .site .fav {
+    width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--bg-3); color: var(--accent); font-weight: 700;
+  }
+  .site .name { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 560px) { .sites { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="home">
+  <div class="logo">Neko<span>Browse</span></div>
+  <div class="tag">Cepat, tenang, dan privat.</div>
+  <form class="search" id="form">
+    <input id="q" type="text" autocomplete="off" placeholder="Cari atau masukkan alamat" autofocus>
+    <button type="submit">Cari</button>
+  </form>
+  <div class="sites" id="sites"></div>
+</div>
+<script src="home.js"></script>
+</body>
+</html>

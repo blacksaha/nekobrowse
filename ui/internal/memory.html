@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; object-src 'none'; base-uri 'none';">
+<title>Memori</title>
+<link rel="stylesheet" href="neko.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 22px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card .k { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .card .v { font-size: 20px; font-weight: 700; }
+  .card .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .bar { height: 8px; border-radius: 99px; background: var(--bg-3); margin: 22px 0 8px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .note { color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Memori</h1>
+  <div class="sub">Pemakaian memori proses NekoBrowse saat ini.</div>
+  <div class="grid" id="cards">
+    <div class="card"><div class="k">Memori proses</div><div class="v" id="ws">-</div></div>
+    <div class="card"><div class="k">Private bytes</div><div class="v" id="priv">-</div></div>
+    <div class="card"><div class="k">Puncak</div><div class="v" id="peak">-</div></div>
+    <div class="card"><div class="k">Page fault</div><div class="v" id="faults">-</div></div>
+    <div class="card"><div class="k">Tab terbuka</div><div class="v" id="tabs">-</div></div>
+    <div class="card"><div class="k">WebView aktif</div><div class="v" id="views">-</div></div>
+  </div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="note" id="note">Menunggu data dari host...</div>
+</div>
+<script src="memory.js"></script>
+</body>
+</html>

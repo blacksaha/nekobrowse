@@ -1,0 +1,1465 @@
+## COREWEBVIEW2_BROWSING_DATA_KINDS
+## COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS
+## COREWEBVIEW2_PDF_TOOLBAR_ITEMS
+## COREWEBVIEW2_RELEASE_CHANNELS
+## COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS
+## ICoreWebView2
+  Settings(&self) -> windows_core::Result<ICoreWebView2Settings> { pub unsafe fn Settings(&self) -> windows_core::Result<ICoreWebView2Settings> {
+  Source(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Source(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Navigate<P0>(&self, uri: P0) -> windows_core::Result<()> pub unsafe fn Navigate<P0>(&self, uri: P0) -> windows_core::Result<()>
+  NavigateToString<P0>(&self, htmlcontent: P0) -> windows_core::Result<()> pub unsafe fn NavigateToString<P0>(&self, htmlcontent: P0) -> windows_core::Result<()>
+  add_NavigationStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NavigationStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NavigationStarting(&self, token: i64) -> windows_core::Result<()> {
+  add_ContentLoading<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ContentLoading(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ContentLoading(&self, token: i64) -> windows_core::Result<()> {
+  add_SourceChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_SourceChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_SourceChanged(&self, token: i64) -> windows_core::Result<()> {
+  add_HistoryChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_HistoryChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_HistoryChanged(&self, token: i64) -> windows_core::Result<()> {
+  add_NavigationCompleted<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NavigationCompleted(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NavigationCompleted(&self, token: i64) -> windows_core::Result<()> {
+  add_FrameNavigationStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_FrameNavigationStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_FrameNavigationStarting(&self, token: i64) -> windows_core::Result<()> {
+  add_FrameNavigationCompleted<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_FrameNavigationCompleted(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_FrameNavigationCompleted(&self, token: i64) -> windows_core::Result<()> {
+  add_ScriptDialogOpening<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ScriptDialogOpening(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ScriptDialogOpening(&self, token: i64) -> windows_core::Result<()> {
+  add_PermissionRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_PermissionRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_PermissionRequested(&self, token: i64) -> windows_core::Result<()> {
+  add_ProcessFailed<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ProcessFailed(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ProcessFailed(&self, token: i64) -> windows_core::Result<()> {
+  AddScriptToExecuteOnDocumentCreated<P0, P1>( &self, javascript: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  RemoveScriptToExecuteOnDocumentCreated<P0>( &self, id: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  ExecuteScript<P0, P1>( &self, javascript: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  CapturePreview<P1, P2>( &self, imageformat: COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT, imagestream: P1, handler: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  Reload(&self) -> windows_core::Result<()> { pub unsafe fn Reload(&self) -> windows_core::Result<()> {
+  PostWebMessageAsJson<P0>(&self, webmessageasjson: P0) -> windows_core::Result<()> pub unsafe fn PostWebMessageAsJson<P0>(&self, webmessageasjson: P0) -> windows_core::Result<()>
+  PostWebMessageAsString<P0>( &self, webmessageasstring: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  add_WebMessageReceived<P0>( &self, handler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_WebMessageReceived(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_WebMessageReceived(&self, token: i64) -> windows_core::Result<()> {
+  CallDevToolsProtocolMethod<P0, P1, P2>( &self, methodname: P0, parametersasjson: P1, handler: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  BrowserProcessId(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn BrowserProcessId(&self, value: *mut u32) -> windows_core::Result<()> {
+  CanGoBack(&self, cangoback: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn CanGoBack(&self, cangoback: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  CanGoForward( &self, cangoforward: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GoBack(&self) -> windows_core::Result<()> { pub unsafe fn GoBack(&self) -> windows_core::Result<()> {
+  GoForward(&self) -> windows_core::Result<()> { pub unsafe fn GoForward(&self) -> windows_core::Result<()> {
+  GetDevToolsProtocolEventReceiver<P0>( &self, eventname: P0, ) -> windows_core::Result<ICoreWebView2DevToolsProtocolEventReceiver> ) -> windows_core::Result<ICoreWebView2DevToolsProtocolEventReceiver>
+  Stop(&self) -> windows_core::Result<()> { pub unsafe fn Stop(&self) -> windows_core::Result<()> {
+  add_NewWindowRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NewWindowRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NewWindowRequested(&self, token: i64) -> windows_core::Result<()> {
+  add_DocumentTitleChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DocumentTitleChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_DocumentTitleChanged(&self, token: i64) -> windows_core::Result<()> {
+  DocumentTitle( &self, title: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  AddHostObjectToScript<P0>( &self, name: P0, object: *mut windows::Win32::System::Variant::VARIANT, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  RemoveHostObjectFromScript<P0>(&self, name: P0) -> windows_core::Result<()> pub unsafe fn RemoveHostObjectFromScript<P0>(&self, name: P0) -> windows_core::Result<()>
+  OpenDevToolsWindow(&self) -> windows_core::Result<()> { pub unsafe fn OpenDevToolsWindow(&self) -> windows_core::Result<()> {
+  add_ContainsFullScreenElementChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ContainsFullScreenElementChanged( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ContainsFullScreenElement( &self, containsfullscreenelement: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  add_WebResourceRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_WebResourceRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_WebResourceRequested(&self, token: i64) -> windows_core::Result<()> {
+  AddWebResourceRequestedFilter<P0>( &self, uri: P0, resourcecontext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  RemoveWebResourceRequestedFilter<P0>( &self, uri: P0, resourcecontext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  add_WindowCloseRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_WindowCloseRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_WindowCloseRequested(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_Vtbl
+## ICoreWebView2AcceleratorKeyPressedEventArgs
+  KeyEventKind( &self, keyeventkind: *mut COREWEBVIEW2_KEY_EVENT_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  VirtualKey(&self, virtualkey: *mut u32) -> windows_core::Result<()> { pub unsafe fn VirtualKey(&self, virtualkey: *mut u32) -> windows_core::Result<()> {
+  KeyEventLParam(&self, lparam: *mut i32) -> windows_core::Result<()> { pub unsafe fn KeyEventLParam(&self, lparam: *mut i32) -> windows_core::Result<()> {
+  PhysicalKeyStatus( &self, physicalkeystatus: *mut COREWEBVIEW2_PHYSICAL_KEY_STATUS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, handled: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, handled: bool) -> windows_core::Result<()> {
+## ICoreWebView2AcceleratorKeyPressedEventArgs_Vtbl
+## ICoreWebView2AcceleratorKeyPressedEventArgs2
+  IsBrowserAcceleratorKeyEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsBrowserAcceleratorKeyEnabled( &self, value: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2AcceleratorKeyPressedEventArgs2_Vtbl
+## ICoreWebView2AcceleratorKeyPressedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2AcceleratorKeyPressedEventHandler_Vtbl
+## ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler_Vtbl
+## ICoreWebView2BasicAuthenticationRequestedEventArgs
+  Uri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Challenge( &self, challenge: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Response( &self, ) -> windows_core::Result<ICoreWebView2BasicAuthenticationResponse> { ) -> windows_core::Result<ICoreWebView2BasicAuthenticationResponse> {
+  Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, cancel: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, cancel: bool) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2BasicAuthenticationRequestedEventArgs_Vtbl
+## ICoreWebView2BasicAuthenticationRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2BasicAuthenticationRequestedEventHandler_Vtbl
+## ICoreWebView2BasicAuthenticationResponse
+  UserName(&self, username: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn UserName(&self, username: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetUserName<P0>(&self, username: P0) -> windows_core::Result<()> pub unsafe fn SetUserName<P0>(&self, username: P0) -> windows_core::Result<()>
+  Password(&self, password: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Password(&self, password: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetPassword<P0>(&self, password: P0) -> windows_core::Result<()> pub unsafe fn SetPassword<P0>(&self, password: P0) -> windows_core::Result<()>
+## ICoreWebView2BasicAuthenticationResponse_Vtbl
+## ICoreWebView2BrowserExtension
+  Id(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Id(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Remove<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn Remove<P0>(&self, handler: P0) -> windows_core::Result<()>
+  IsEnabled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsEnabled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  Enable<P1>(&self, isenabled: bool, handler: P1) -> windows_core::Result<()> pub unsafe fn Enable<P1>(&self, isenabled: bool, handler: P1) -> windows_core::Result<()>
+## ICoreWebView2BrowserExtension_Vtbl
+## ICoreWebView2BrowserExtensionEnableCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2BrowserExtensionEnableCompletedHandler_Vtbl
+## ICoreWebView2BrowserExtensionList
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2BrowserExtension> { ) -> windows_core::Result<ICoreWebView2BrowserExtension> {
+## ICoreWebView2BrowserExtensionList_Vtbl
+## ICoreWebView2BrowserExtensionRemoveCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2BrowserExtensionRemoveCompletedHandler_Vtbl
+## ICoreWebView2BrowserProcessExitedEventArgs
+  BrowserProcessExitKind( &self, value: *mut COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  BrowserProcessId(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn BrowserProcessId(&self, value: *mut u32) -> windows_core::Result<()> {
+## ICoreWebView2BrowserProcessExitedEventArgs_Vtbl
+## ICoreWebView2BrowserProcessExitedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2BrowserProcessExitedEventHandler_Vtbl
+## ICoreWebView2BytesReceivedChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2BytesReceivedChangedEventHandler_Vtbl
+## ICoreWebView2CallDevToolsProtocolMethodCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2CallDevToolsProtocolMethodCompletedHandler_Vtbl
+## ICoreWebView2CapturePreviewCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2CapturePreviewCompletedHandler_Vtbl
+## ICoreWebView2Certificate
+  Subject(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Subject(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Issuer(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Issuer(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ValidFrom(&self, value: *mut f64) -> windows_core::Result<()> { pub unsafe fn ValidFrom(&self, value: *mut f64) -> windows_core::Result<()> {
+  ValidTo(&self, value: *mut f64) -> windows_core::Result<()> { pub unsafe fn ValidTo(&self, value: *mut f64) -> windows_core::Result<()> {
+  DerEncodedSerialNumber( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  DisplayName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn DisplayName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ToPemEncoding( &self, pemencodeddata: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PemEncodedIssuerCertificateChain( &self, ) -> windows_core::Result<ICoreWebView2StringCollection> { ) -> windows_core::Result<ICoreWebView2StringCollection> {
+## ICoreWebView2Certificate_Vtbl
+## ICoreWebView2ClearBrowsingDataCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2ClearBrowsingDataCompletedHandler_Vtbl
+## ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler_Vtbl
+## ICoreWebView2ClientCertificate
+  Subject(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Subject(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Issuer(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Issuer(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ValidFrom(&self, value: *mut f64) -> windows_core::Result<()> { pub unsafe fn ValidFrom(&self, value: *mut f64) -> windows_core::Result<()> {
+  ValidTo(&self, value: *mut f64) -> windows_core::Result<()> { pub unsafe fn ValidTo(&self, value: *mut f64) -> windows_core::Result<()> {
+  DerEncodedSerialNumber( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  DisplayName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn DisplayName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ToPemEncoding( &self, pemencodeddata: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PemEncodedIssuerCertificateChain( &self, ) -> windows_core::Result<ICoreWebView2StringCollection> { ) -> windows_core::Result<ICoreWebView2StringCollection> {
+  Kind( &self, value: *mut COREWEBVIEW2_CLIENT_CERTIFICATE_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ClientCertificate_Vtbl
+## ICoreWebView2ClientCertificateCollection
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2ClientCertificate> { ) -> windows_core::Result<ICoreWebView2ClientCertificate> {
+## ICoreWebView2ClientCertificateCollection_Vtbl
+## ICoreWebView2ClientCertificateRequestedEventArgs
+  Host(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Host(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Port(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn Port(&self, value: *mut i32) -> windows_core::Result<()> {
+  IsProxy(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsProxy(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  AllowedCertificateAuthorities( &self, ) -> windows_core::Result<ICoreWebView2StringCollection> { ) -> windows_core::Result<ICoreWebView2StringCollection> {
+  MutuallyTrustedCertificates( &self, ) -> windows_core::Result<ICoreWebView2ClientCertificateCollection> { ) -> windows_core::Result<ICoreWebView2ClientCertificateCollection> {
+  SelectedCertificate( &self, ) -> windows_core::Result<ICoreWebView2ClientCertificate> { ) -> windows_core::Result<ICoreWebView2ClientCertificate> {
+  SetSelectedCertificate<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetSelectedCertificate<P0>(&self, value: P0) -> windows_core::Result<()>
+  Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, value: bool) -> windows_core::Result<()> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2ClientCertificateRequestedEventArgs_Vtbl
+## ICoreWebView2ClientCertificateRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ClientCertificateRequestedEventHandler_Vtbl
+## ICoreWebView2CompositionController
+  RootVisualTarget(&self) -> windows_core::Result<windows_core::IUnknown> { pub unsafe fn RootVisualTarget(&self) -> windows_core::Result<windows_core::IUnknown> {
+  SetRootVisualTarget<P0>(&self, target: P0) -> windows_core::Result<()> pub unsafe fn SetRootVisualTarget<P0>(&self, target: P0) -> windows_core::Result<()>
+  SendMouseInput( &self, eventkind: COREWEBVIEW2_MOUSE_EVENT_KIND, virtualkeys: COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS, mousedata: u32, point: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SendPointerInput<P1>( &self, eventkind: COREWEBVIEW2_POINTER_EVENT_KIND, pointerinfo: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  Cursor( &self, cursor: *mut windows::Win32::UI::WindowsAndMessaging::HCURSOR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SystemCursorId(&self, systemcursorid: *mut u32) -> windows_core::Result<()> { pub unsafe fn SystemCursorId(&self, systemcursorid: *mut u32) -> windows_core::Result<()> {
+  add_CursorChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_CursorChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_CursorChanged(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2CompositionController_Vtbl
+## ICoreWebView2CompositionController2
+  AutomationProvider(&self) -> windows_core::Result<windows_core::IUnknown> { pub unsafe fn AutomationProvider(&self) -> windows_core::Result<windows_core::IUnknown> {
+## ICoreWebView2CompositionController2_Vtbl
+## ICoreWebView2CompositionController3
+  DragEnter<P0>( &self, dataobject: P0, keystate: u32, point: windows::Win32::Foundation::POINT, effect: *mut u32, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  DragLeave(&self) -> windows_core::Result<()> { pub unsafe fn DragLeave(&self) -> windows_core::Result<()> {
+  DragOver( &self, keystate: u32, point: windows::Win32::Foundation::POINT, effect: *mut u32, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Drop<P0>( &self, dataobject: P0, keystate: u32, point: windows::Win32::Foundation::POINT, effect: *mut u32, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2CompositionController3_Vtbl
+## ICoreWebView2CompositionController4
+  GetNonClientRegionAtPoint( &self, point: windows::Win32::Foundation::POINT, value: *mut COREWEBVIEW2_NON_CLIENT_REGION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  QueryNonClientRegion( &self, kind: COREWEBVIEW2_NON_CLIENT_REGION_KIND, ) -> windows_core::Result<ICoreWebView2RegionRectCollectionView> { ) -> windows_core::Result<ICoreWebView2RegionRectCollectionView> {
+  add_NonClientRegionChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NonClientRegionChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NonClientRegionChanged(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2CompositionController4_Vtbl
+## ICoreWebView2CompositionController5
+  add_DragStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DragStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_DragStarting(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2CompositionController5_Vtbl
+## ICoreWebView2ContainsFullScreenElementChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ContainsFullScreenElementChangedEventHandler_Vtbl
+## ICoreWebView2ContentLoadingEventArgs
+  IsErrorPage(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsErrorPage(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  NavigationId(&self, value: *mut u64) -> windows_core::Result<()> { pub unsafe fn NavigationId(&self, value: *mut u64) -> windows_core::Result<()> {
+## ICoreWebView2ContentLoadingEventArgs_Vtbl
+## ICoreWebView2ContentLoadingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ContentLoadingEventHandler_Vtbl
+## ICoreWebView2ContextMenuItem
+  Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Label(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Label(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  CommandId(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn CommandId(&self, value: *mut i32) -> windows_core::Result<()> {
+  ShortcutKeyDescription( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Icon(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> { pub unsafe fn Icon(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> {
+  Kind( &self, value: *mut COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsEnabled(&self, value: bool) -> windows_core::Result<()> {
+  IsEnabled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsEnabled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetIsChecked(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsChecked(&self, value: bool) -> windows_core::Result<()> {
+  IsChecked(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsChecked(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  Children(&self) -> windows_core::Result<ICoreWebView2ContextMenuItemCollection> { pub unsafe fn Children(&self) -> windows_core::Result<ICoreWebView2ContextMenuItemCollection> {
+  add_CustomItemSelected<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_CustomItemSelected(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_CustomItemSelected(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2ContextMenuItem_Vtbl
+## ICoreWebView2ContextMenuItemCollection
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2ContextMenuItem> { ) -> windows_core::Result<ICoreWebView2ContextMenuItem> {
+  RemoveValueAtIndex(&self, index: u32) -> windows_core::Result<()> { pub unsafe fn RemoveValueAtIndex(&self, index: u32) -> windows_core::Result<()> {
+  InsertValueAtIndex<P1>(&self, index: u32, value: P1) -> windows_core::Result<()> pub unsafe fn InsertValueAtIndex<P1>(&self, index: u32, value: P1) -> windows_core::Result<()>
+## ICoreWebView2ContextMenuItemCollection_Vtbl
+## ICoreWebView2ContextMenuRequestedEventArgs
+  MenuItems(&self) -> windows_core::Result<ICoreWebView2ContextMenuItemCollection> { pub unsafe fn MenuItems(&self) -> windows_core::Result<ICoreWebView2ContextMenuItemCollection> {
+  ContextMenuTarget(&self) -> windows_core::Result<ICoreWebView2ContextMenuTarget> { pub unsafe fn ContextMenuTarget(&self) -> windows_core::Result<ICoreWebView2ContextMenuTarget> {
+  Location( &self, value: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetSelectedCommandId(&self, value: i32) -> windows_core::Result<()> { pub unsafe fn SetSelectedCommandId(&self, value: i32) -> windows_core::Result<()> {
+  SelectedCommandId(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn SelectedCommandId(&self, value: *mut i32) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2ContextMenuRequestedEventArgs_Vtbl
+## ICoreWebView2ContextMenuRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ContextMenuRequestedEventHandler_Vtbl
+## ICoreWebView2ContextMenuTarget
+  Kind( &self, value: *mut COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsEditable(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsEditable(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  IsRequestedForMainFrame( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PageUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn PageUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  FrameUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn FrameUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  HasLinkUri(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasLinkUri(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  LinkUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn LinkUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  HasLinkText(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasLinkText(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  LinkText(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn LinkText(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  HasSourceUri(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasSourceUri(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SourceUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn SourceUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  HasSelection(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasSelection(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SelectionText( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ContextMenuTarget_Vtbl
+## ICoreWebView2Controller
+  IsVisible(&self, isvisible: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsVisible(&self, isvisible: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetIsVisible(&self, isvisible: bool) -> windows_core::Result<()> { pub unsafe fn SetIsVisible(&self, isvisible: bool) -> windows_core::Result<()> {
+  Bounds( &self, bounds: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetBounds( &self, bounds: windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ZoomFactor(&self, zoomfactor: *mut f64) -> windows_core::Result<()> { pub unsafe fn ZoomFactor(&self, zoomfactor: *mut f64) -> windows_core::Result<()> {
+  SetZoomFactor(&self, zoomfactor: f64) -> windows_core::Result<()> { pub unsafe fn SetZoomFactor(&self, zoomfactor: f64) -> windows_core::Result<()> {
+  add_ZoomFactorChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ZoomFactorChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ZoomFactorChanged(&self, token: i64) -> windows_core::Result<()> {
+  SetBoundsAndZoomFactor( &self, bounds: windows::Win32::Foundation::RECT, zoomfactor: f64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  MoveFocus( &self, reason: COREWEBVIEW2_MOVE_FOCUS_REASON, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  add_MoveFocusRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_MoveFocusRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_MoveFocusRequested(&self, token: i64) -> windows_core::Result<()> {
+  add_GotFocus<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_GotFocus(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_GotFocus(&self, token: i64) -> windows_core::Result<()> {
+  add_LostFocus<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_LostFocus(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_LostFocus(&self, token: i64) -> windows_core::Result<()> {
+  add_AcceleratorKeyPressed<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_AcceleratorKeyPressed(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_AcceleratorKeyPressed(&self, token: i64) -> windows_core::Result<()> {
+  ParentWindow( &self, parentwindow: *mut windows::Win32::Foundation::HWND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetParentWindow( &self, parentwindow: windows::Win32::Foundation::HWND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  NotifyParentWindowPositionChanged(&self) -> windows_core::Result<()> { pub unsafe fn NotifyParentWindowPositionChanged(&self) -> windows_core::Result<()> {
+  Close(&self) -> windows_core::Result<()> { pub unsafe fn Close(&self) -> windows_core::Result<()> {
+  CoreWebView2(&self) -> windows_core::Result<ICoreWebView2> { pub unsafe fn CoreWebView2(&self) -> windows_core::Result<ICoreWebView2> {
+## ICoreWebView2Controller_Vtbl
+## ICoreWebView2Controller2
+  DefaultBackgroundColor( &self, value: *mut COREWEBVIEW2_COLOR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDefaultBackgroundColor( &self, value: COREWEBVIEW2_COLOR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Controller2_Vtbl
+## ICoreWebView2Controller3
+  RasterizationScale(&self, scale: *mut f64) -> windows_core::Result<()> { pub unsafe fn RasterizationScale(&self, scale: *mut f64) -> windows_core::Result<()> {
+  SetRasterizationScale(&self, scale: f64) -> windows_core::Result<()> { pub unsafe fn SetRasterizationScale(&self, scale: f64) -> windows_core::Result<()> {
+  ShouldDetectMonitorScaleChanges( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldDetectMonitorScaleChanges( &self, value: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  add_RasterizationScaleChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_RasterizationScaleChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_RasterizationScaleChanged(&self, token: i64) -> windows_core::Result<()> {
+  BoundsMode( &self, boundsmode: *mut COREWEBVIEW2_BOUNDS_MODE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetBoundsMode( &self, boundsmode: COREWEBVIEW2_BOUNDS_MODE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Controller3_Vtbl
+## ICoreWebView2Controller4
+  AllowExternalDrop( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAllowExternalDrop(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetAllowExternalDrop(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Controller4_Vtbl
+## ICoreWebView2ControllerOptions
+  ProfileName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn ProfileName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetProfileName<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetProfileName<P0>(&self, value: P0) -> windows_core::Result<()>
+  IsInPrivateModeEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsInPrivateModeEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsInPrivateModeEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2ControllerOptions_Vtbl
+## ICoreWebView2ControllerOptions2
+  ScriptLocale(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn ScriptLocale(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetScriptLocale<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetScriptLocale<P0>(&self, value: P0) -> windows_core::Result<()>
+## ICoreWebView2ControllerOptions2_Vtbl
+## ICoreWebView2ControllerOptions3
+  DefaultBackgroundColor( &self, value: *mut COREWEBVIEW2_COLOR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDefaultBackgroundColor( &self, value: COREWEBVIEW2_COLOR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ControllerOptions3_Vtbl
+## ICoreWebView2ControllerOptions4
+  AllowHostInputProcessing( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAllowHostInputProcessing(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetAllowHostInputProcessing(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2ControllerOptions4_Vtbl
+## ICoreWebView2Cookie
+  Name(&self, name: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, name: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Value(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Value(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetValue<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetValue<P0>(&self, value: P0) -> windows_core::Result<()>
+  Domain(&self, domain: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Domain(&self, domain: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Path(&self, path: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Path(&self, path: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Expires(&self, expires: *mut f64) -> windows_core::Result<()> { pub unsafe fn Expires(&self, expires: *mut f64) -> windows_core::Result<()> {
+  SetExpires(&self, expires: f64) -> windows_core::Result<()> { pub unsafe fn SetExpires(&self, expires: f64) -> windows_core::Result<()> {
+  IsHttpOnly( &self, ishttponly: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsHttpOnly(&self, ishttponly: bool) -> windows_core::Result<()> { pub unsafe fn SetIsHttpOnly(&self, ishttponly: bool) -> windows_core::Result<()> {
+  SameSite( &self, samesite: *mut COREWEBVIEW2_COOKIE_SAME_SITE_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetSameSite( &self, samesite: COREWEBVIEW2_COOKIE_SAME_SITE_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsSecure(&self, issecure: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsSecure(&self, issecure: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetIsSecure(&self, issecure: bool) -> windows_core::Result<()> { pub unsafe fn SetIsSecure(&self, issecure: bool) -> windows_core::Result<()> {
+  IsSession(&self, issession: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsSession(&self, issession: *mut windows_core::BOOL) -> windows_core::Result<()> {
+## ICoreWebView2Cookie_Vtbl
+## ICoreWebView2CookieList
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex(&self, index: u32) -> windows_core::Result<ICoreWebView2Cookie> { pub unsafe fn GetValueAtIndex(&self, index: u32) -> windows_core::Result<ICoreWebView2Cookie> {
+## ICoreWebView2CookieList_Vtbl
+## ICoreWebView2CookieManager
+  CreateCookie<P0, P1, P2, P3>( &self, name: P0, value: P1, domain: P2, path: P3, ) -> windows_core::Result<ICoreWebView2Cookie> ) -> windows_core::Result<ICoreWebView2Cookie>
+  CopyCookie<P0>( &self, cookieparam: P0, ) -> windows_core::Result<ICoreWebView2Cookie> ) -> windows_core::Result<ICoreWebView2Cookie>
+  GetCookies<P0, P1>(&self, uri: P0, handler: P1) -> windows_core::Result<()> pub unsafe fn GetCookies<P0, P1>(&self, uri: P0, handler: P1) -> windows_core::Result<()>
+  AddOrUpdateCookie<P0>(&self, cookie: P0) -> windows_core::Result<()> pub unsafe fn AddOrUpdateCookie<P0>(&self, cookie: P0) -> windows_core::Result<()>
+  DeleteCookie<P0>(&self, cookie: P0) -> windows_core::Result<()> pub unsafe fn DeleteCookie<P0>(&self, cookie: P0) -> windows_core::Result<()>
+  DeleteCookies<P0, P1>(&self, name: P0, uri: P1) -> windows_core::Result<()> pub unsafe fn DeleteCookies<P0, P1>(&self, name: P0, uri: P1) -> windows_core::Result<()>
+  DeleteCookiesWithDomainAndPath<P0, P1, P2>( &self, name: P0, domain: P1, path: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  DeleteAllCookies(&self) -> windows_core::Result<()> { pub unsafe fn DeleteAllCookies(&self) -> windows_core::Result<()> {
+## ICoreWebView2CookieManager_Vtbl
+## ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler_Vtbl
+## ICoreWebView2CreateCoreWebView2ControllerCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2CreateCoreWebView2ControllerCompletedHandler_Vtbl
+## ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler_Vtbl
+## ICoreWebView2CursorChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2CursorChangedEventHandler_Vtbl
+## ICoreWebView2CustomItemSelectedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2CustomItemSelectedEventHandler_Vtbl
+## ICoreWebView2CustomSchemeRegistration
+  SchemeName( &self, schemename: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  TreatAsSecure( &self, treatassecure: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetTreatAsSecure(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetTreatAsSecure(&self, value: bool) -> windows_core::Result<()> {
+  GetAllowedOrigins( &self, allowedoriginscount: *mut u32, allowedorigins: *mut *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAllowedOrigins( &self, allowedoriginscount: u32, allowedorigins: *const windows_core::PCWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  HasAuthorityComponent( &self, hasauthoritycomponent: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetHasAuthorityComponent( &self, hasauthoritycomponent: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2CustomSchemeRegistration_Vtbl
+## ICoreWebView2DOMContentLoadedEventArgs
+  NavigationId(&self, value: *mut u64) -> windows_core::Result<()> { pub unsafe fn NavigationId(&self, value: *mut u64) -> windows_core::Result<()> {
+## ICoreWebView2DOMContentLoadedEventArgs_Vtbl
+## ICoreWebView2DOMContentLoadedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2DOMContentLoadedEventHandler_Vtbl
+## ICoreWebView2Deferral
+  Complete(&self) -> windows_core::Result<()> { pub unsafe fn Complete(&self) -> windows_core::Result<()> {
+## ICoreWebView2Deferral_Vtbl
+## ICoreWebView2DevToolsProtocolEventReceivedEventArgs
+  ParameterObjectAsJson( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2DevToolsProtocolEventReceivedEventArgs_Vtbl
+## ICoreWebView2DevToolsProtocolEventReceivedEventArgs2
+  SessionId(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn SessionId(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+## ICoreWebView2DevToolsProtocolEventReceivedEventArgs2_Vtbl
+## ICoreWebView2DevToolsProtocolEventReceivedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2DevToolsProtocolEventReceivedEventHandler_Vtbl
+## ICoreWebView2DevToolsProtocolEventReceiver
+  add_DevToolsProtocolEventReceived<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DevToolsProtocolEventReceived( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2DevToolsProtocolEventReceiver_Vtbl
+## ICoreWebView2DocumentTitleChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2DocumentTitleChangedEventHandler_Vtbl
+## ICoreWebView2DownloadOperation
+  add_BytesReceivedChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_BytesReceivedChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_BytesReceivedChanged(&self, token: i64) -> windows_core::Result<()> {
+  add_EstimatedEndTimeChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_EstimatedEndTimeChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_EstimatedEndTimeChanged(&self, token: i64) -> windows_core::Result<()> {
+  add_StateChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_StateChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_StateChanged(&self, token: i64) -> windows_core::Result<()> {
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ContentDisposition( &self, contentdisposition: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  MimeType(&self, mimetype: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn MimeType(&self, mimetype: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  TotalBytesToReceive( &self, totalbytestoreceive: *mut i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  BytesReceived(&self, bytesreceived: *mut i64) -> windows_core::Result<()> { pub unsafe fn BytesReceived(&self, bytesreceived: *mut i64) -> windows_core::Result<()> {
+  EstimatedEndTime( &self, estimatedendtime: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ResultFilePath( &self, resultfilepath: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  State( &self, downloadstate: *mut COREWEBVIEW2_DOWNLOAD_STATE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  InterruptReason( &self, interruptreason: *mut COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Cancel(&self) -> windows_core::Result<()> { pub unsafe fn Cancel(&self) -> windows_core::Result<()> {
+  Pause(&self) -> windows_core::Result<()> { pub unsafe fn Pause(&self) -> windows_core::Result<()> {
+  Resume(&self) -> windows_core::Result<()> { pub unsafe fn Resume(&self) -> windows_core::Result<()> {
+  CanResume(&self, canresume: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn CanResume(&self, canresume: *mut windows_core::BOOL) -> windows_core::Result<()> {
+## ICoreWebView2DownloadOperation_Vtbl
+## ICoreWebView2DownloadStartingEventArgs
+  DownloadOperation(&self) -> windows_core::Result<ICoreWebView2DownloadOperation> { pub unsafe fn DownloadOperation(&self) -> windows_core::Result<ICoreWebView2DownloadOperation> {
+  Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, cancel: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, cancel: bool) -> windows_core::Result<()> {
+  ResultFilePath( &self, resultfilepath: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetResultFilePath<P0>(&self, resultfilepath: P0) -> windows_core::Result<()> pub unsafe fn SetResultFilePath<P0>(&self, resultfilepath: P0) -> windows_core::Result<()>
+  Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, handled: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, handled: bool) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2DownloadStartingEventArgs_Vtbl
+## ICoreWebView2DownloadStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2DownloadStartingEventHandler_Vtbl
+## ICoreWebView2DragStartingEventArgs
+  AllowedDropEffects(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn AllowedDropEffects(&self, value: *mut u32) -> windows_core::Result<()> {
+  Data(&self) -> windows_core::Result<windows::Win32::System::Com::IDataObject> { pub unsafe fn Data(&self) -> windows_core::Result<windows::Win32::System::Com::IDataObject> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+  Position( &self, value: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2DragStartingEventArgs_Vtbl
+## ICoreWebView2DragStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2DragStartingEventHandler_Vtbl
+## ICoreWebView2Environment
+  CreateCoreWebView2Controller<P1>( &self, parentwindow: windows::Win32::Foundation::HWND, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  CreateWebResourceResponse<P0, P2, P3>( &self, content: P0, statuscode: i32, reasonphrase: P2, headers: P3, ) -> windows_core::Result<ICoreWebView2WebResourceResponse> ) -> windows_core::Result<ICoreWebView2WebResourceResponse>
+  BrowserVersionString( &self, versioninfo: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  add_NewBrowserVersionAvailable<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NewBrowserVersionAvailable(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NewBrowserVersionAvailable(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Environment_Vtbl
+## ICoreWebView2Environment10
+  CreateCoreWebView2ControllerOptions( &self, ) -> windows_core::Result<ICoreWebView2ControllerOptions> { ) -> windows_core::Result<ICoreWebView2ControllerOptions> {
+  CreateCoreWebView2ControllerWithOptions<P1, P2>( &self, parentwindow: windows::Win32::Foundation::HWND, options: P1, handler: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  CreateCoreWebView2CompositionControllerWithOptions<P1, P2>( &self, parentwindow: windows::Win32::Foundation::HWND, options: P1, handler: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2Environment10_Vtbl
+## ICoreWebView2Environment11
+  FailureReportFolderPath( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Environment11_Vtbl
+## ICoreWebView2Environment12
+  CreateSharedBuffer( &self, size: u64, ) -> windows_core::Result<ICoreWebView2SharedBuffer> { ) -> windows_core::Result<ICoreWebView2SharedBuffer> {
+## ICoreWebView2Environment12_Vtbl
+## ICoreWebView2Environment13
+  GetProcessExtendedInfos<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn GetProcessExtendedInfos<P0>(&self, handler: P0) -> windows_core::Result<()>
+## ICoreWebView2Environment13_Vtbl
+## ICoreWebView2Environment14
+  CreateWebFileSystemFileHandle<P0>( &self, path: P0, permission: COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION, ) -> windows_core::Result<ICoreWebView2FileSystemHandle> ) -> windows_core::Result<ICoreWebView2FileSystemHandle>
+  CreateWebFileSystemDirectoryHandle<P0>( &self, path: P0, permission: COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION, ) -> windows_core::Result<ICoreWebView2FileSystemHandle> ) -> windows_core::Result<ICoreWebView2FileSystemHandle>
+  CreateObjectCollection( &self, length: u32, items: *mut Option<windows_core::IUnknown>, objectcollection: *mut Option<ICoreWebView2ObjectCollection>, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Environment14_Vtbl
+## ICoreWebView2Environment15
+  CreateFindOptions(&self) -> windows_core::Result<ICoreWebView2FindOptions> { pub unsafe fn CreateFindOptions(&self) -> windows_core::Result<ICoreWebView2FindOptions> {
+## ICoreWebView2Environment15_Vtbl
+## ICoreWebView2Environment2
+  CreateWebResourceRequest<P0, P1, P2, P3>( &self, uri: P0, method: P1, postdata: P2, headers: P3, ) -> windows_core::Result<ICoreWebView2WebResourceRequest> ) -> windows_core::Result<ICoreWebView2WebResourceRequest>
+## ICoreWebView2Environment2_Vtbl
+## ICoreWebView2Environment3
+  CreateCoreWebView2CompositionController<P1>( &self, parentwindow: windows::Win32::Foundation::HWND, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  CreateCoreWebView2PointerInfo( &self, ) -> windows_core::Result<ICoreWebView2PointerInfo> { ) -> windows_core::Result<ICoreWebView2PointerInfo> {
+## ICoreWebView2Environment3_Vtbl
+## ICoreWebView2Environment4
+  GetAutomationProviderForWindow( &self, hwnd: windows::Win32::Foundation::HWND, ) -> windows_core::Result<windows_core::IUnknown> { ) -> windows_core::Result<windows_core::IUnknown> {
+## ICoreWebView2Environment4_Vtbl
+## ICoreWebView2Environment5
+  add_BrowserProcessExited<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_BrowserProcessExited(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_BrowserProcessExited(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Environment5_Vtbl
+## ICoreWebView2Environment6
+  CreatePrintSettings(&self) -> windows_core::Result<ICoreWebView2PrintSettings> { pub unsafe fn CreatePrintSettings(&self) -> windows_core::Result<ICoreWebView2PrintSettings> {
+## ICoreWebView2Environment6_Vtbl
+## ICoreWebView2Environment7
+  UserDataFolder( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Environment7_Vtbl
+## ICoreWebView2Environment8
+  add_ProcessInfosChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ProcessInfosChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ProcessInfosChanged(&self, token: i64) -> windows_core::Result<()> {
+  GetProcessInfos( &self, ) -> windows_core::Result<ICoreWebView2ProcessInfoCollection> { ) -> windows_core::Result<ICoreWebView2ProcessInfoCollection> {
+## ICoreWebView2Environment8_Vtbl
+## ICoreWebView2Environment9
+  CreateContextMenuItem<P0, P1>( &self, label: P0, iconstream: P1, kind: COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND, ) -> windows_core::Result<ICoreWebView2ContextMenuItem> ) -> windows_core::Result<ICoreWebView2ContextMenuItem>
+## ICoreWebView2Environment9_Vtbl
+## ICoreWebView2EnvironmentOptions
+  AdditionalBrowserArguments( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAdditionalBrowserArguments<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetAdditionalBrowserArguments<P0>(&self, value: P0) -> windows_core::Result<()>
+  Language(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Language(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetLanguage<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetLanguage<P0>(&self, value: P0) -> windows_core::Result<()>
+  TargetCompatibleBrowserVersion( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetTargetCompatibleBrowserVersion<P0>( &self, value: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  AllowSingleSignOnUsingOSPrimaryAccount( &self, allow: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAllowSingleSignOnUsingOSPrimaryAccount( &self, allow: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions_Vtbl
+## ICoreWebView2EnvironmentOptions2
+  ExclusiveUserDataFolderAccess( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetExclusiveUserDataFolderAccess(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetExclusiveUserDataFolderAccess(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions2_Vtbl
+## ICoreWebView2EnvironmentOptions3
+  IsCustomCrashReportingEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsCustomCrashReportingEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsCustomCrashReportingEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions3_Vtbl
+## ICoreWebView2EnvironmentOptions4
+  GetCustomSchemeRegistrations( &self, count: *mut u32, schemeregistrations: *mut *mut Option<ICoreWebView2CustomSchemeRegistration>, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetCustomSchemeRegistrations( &self, count: u32, ) -> windows_core::Result<ICoreWebView2CustomSchemeRegistration> { ) -> windows_core::Result<ICoreWebView2CustomSchemeRegistration> {
+## ICoreWebView2EnvironmentOptions4_Vtbl
+## ICoreWebView2EnvironmentOptions5
+  EnableTrackingPrevention( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetEnableTrackingPrevention(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetEnableTrackingPrevention(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions5_Vtbl
+## ICoreWebView2EnvironmentOptions6
+  AreBrowserExtensionsEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreBrowserExtensionsEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetAreBrowserExtensionsEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions6_Vtbl
+## ICoreWebView2EnvironmentOptions7
+  ChannelSearchKind( &self, value: *mut COREWEBVIEW2_CHANNEL_SEARCH_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetChannelSearchKind( &self, value: COREWEBVIEW2_CHANNEL_SEARCH_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ReleaseChannels( &self, value: *mut COREWEBVIEW2_RELEASE_CHANNELS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetReleaseChannels( &self, value: COREWEBVIEW2_RELEASE_CHANNELS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions7_Vtbl
+## ICoreWebView2EnvironmentOptions8
+  ScrollBarStyle( &self, value: *mut COREWEBVIEW2_SCROLLBAR_STYLE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetScrollBarStyle( &self, value: COREWEBVIEW2_SCROLLBAR_STYLE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2EnvironmentOptions8_Vtbl
+## ICoreWebView2EstimatedEndTimeChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2EstimatedEndTimeChangedEventHandler_Vtbl
+## ICoreWebView2ExecuteScriptCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2ExecuteScriptCompletedHandler_Vtbl
+## ICoreWebView2ExecuteScriptResult
+  Succeeded(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Succeeded(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  ResultAsJson( &self, jsonresult: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  TryGetResultAsString( &self, stringresult: *mut windows_core::PWSTR, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Exception(&self) -> windows_core::Result<ICoreWebView2ScriptException> { pub unsafe fn Exception(&self) -> windows_core::Result<ICoreWebView2ScriptException> {
+## ICoreWebView2ExecuteScriptResult_Vtbl
+## ICoreWebView2ExecuteScriptWithResultCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2ExecuteScriptWithResultCompletedHandler_Vtbl
+## ICoreWebView2FaviconChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FaviconChangedEventHandler_Vtbl
+## ICoreWebView2File
+  Path(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Path(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+## ICoreWebView2File_Vtbl
+## ICoreWebView2FileSystemHandle
+  Kind( &self, value: *mut COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Path(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Path(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Permission( &self, value: *mut COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2FileSystemHandle_Vtbl
+## ICoreWebView2Find
+  ActiveMatchIndex(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn ActiveMatchIndex(&self, value: *mut i32) -> windows_core::Result<()> {
+  MatchCount(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn MatchCount(&self, value: *mut i32) -> windows_core::Result<()> {
+  add_ActiveMatchIndexChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ActiveMatchIndexChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ActiveMatchIndexChanged(&self, token: i64) -> windows_core::Result<()> {
+  add_MatchCountChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_MatchCountChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_MatchCountChanged(&self, token: i64) -> windows_core::Result<()> {
+  Start<P0, P1>(&self, options: P0, handler: P1) -> windows_core::Result<()> pub unsafe fn Start<P0, P1>(&self, options: P0, handler: P1) -> windows_core::Result<()>
+  FindNext(&self) -> windows_core::Result<()> { pub unsafe fn FindNext(&self) -> windows_core::Result<()> {
+  FindPrevious(&self) -> windows_core::Result<()> { pub unsafe fn FindPrevious(&self) -> windows_core::Result<()> {
+  Stop(&self) -> windows_core::Result<()> { pub unsafe fn Stop(&self) -> windows_core::Result<()> {
+## ICoreWebView2Find_Vtbl
+## ICoreWebView2FindActiveMatchIndexChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FindActiveMatchIndexChangedEventHandler_Vtbl
+## ICoreWebView2FindMatchCountChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FindMatchCountChangedEventHandler_Vtbl
+## ICoreWebView2FindOptions
+  FindTerm(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn FindTerm(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetFindTerm<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetFindTerm<P0>(&self, value: P0) -> windows_core::Result<()>
+  IsCaseSensitive( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsCaseSensitive(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsCaseSensitive(&self, value: bool) -> windows_core::Result<()> {
+  ShouldHighlightAllMatches( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldHighlightAllMatches(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetShouldHighlightAllMatches(&self, value: bool) -> windows_core::Result<()> {
+  ShouldMatchWord( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldMatchWord(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetShouldMatchWord(&self, value: bool) -> windows_core::Result<()> {
+  SuppressDefaultFindDialog( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetSuppressDefaultFindDialog(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetSuppressDefaultFindDialog(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2FindOptions_Vtbl
+## ICoreWebView2FindStartCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2FindStartCompletedHandler_Vtbl
+## ICoreWebView2FocusChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FocusChangedEventHandler_Vtbl
+## ICoreWebView2Frame
+  Name(&self, name: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, name: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  add_NameChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NameChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NameChanged(&self, token: i64) -> windows_core::Result<()> {
+  AddHostObjectToScriptWithOrigins<P0>( &self, name: P0, object: *mut windows::Win32::System::Variant::VARIANT, originscount: u32, origins: *const windows_core::PCWSTR, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  RemoveHostObjectFromScript<P0>(&self, name: P0) -> windows_core::Result<()> pub unsafe fn RemoveHostObjectFromScript<P0>(&self, name: P0) -> windows_core::Result<()>
+  add_Destroyed<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_Destroyed(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_Destroyed(&self, token: i64) -> windows_core::Result<()> {
+  IsDestroyed( &self, destroyed: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Frame_Vtbl
+## ICoreWebView2Frame2
+  add_NavigationStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NavigationStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NavigationStarting(&self, token: i64) -> windows_core::Result<()> {
+  add_ContentLoading<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ContentLoading(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ContentLoading(&self, token: i64) -> windows_core::Result<()> {
+  add_NavigationCompleted<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NavigationCompleted(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NavigationCompleted(&self, token: i64) -> windows_core::Result<()> {
+  add_DOMContentLoaded<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DOMContentLoaded(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_DOMContentLoaded(&self, token: i64) -> windows_core::Result<()> {
+  ExecuteScript<P0, P1>( &self, javascript: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  PostWebMessageAsJson<P0>(&self, webmessageasjson: P0) -> windows_core::Result<()> pub unsafe fn PostWebMessageAsJson<P0>(&self, webmessageasjson: P0) -> windows_core::Result<()>
+  PostWebMessageAsString<P0>( &self, webmessageasstring: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  add_WebMessageReceived<P0>( &self, handler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_WebMessageReceived(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_WebMessageReceived(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Frame2_Vtbl
+## ICoreWebView2Frame3
+  add_PermissionRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_PermissionRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_PermissionRequested(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Frame3_Vtbl
+## ICoreWebView2Frame4
+  PostSharedBufferToScript<P0, P2>( &self, sharedbuffer: P0, access: COREWEBVIEW2_SHARED_BUFFER_ACCESS, additionaldataasjson: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2Frame4_Vtbl
+## ICoreWebView2Frame5
+  FrameId(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn FrameId(&self, value: *mut u32) -> windows_core::Result<()> {
+## ICoreWebView2Frame5_Vtbl
+## ICoreWebView2Frame6
+  add_ScreenCaptureStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ScreenCaptureStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ScreenCaptureStarting(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Frame6_Vtbl
+## ICoreWebView2Frame7
+  add_FrameCreated<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_FrameCreated(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_FrameCreated(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Frame7_Vtbl
+## ICoreWebView2FrameChildFrameCreatedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameChildFrameCreatedEventHandler_Vtbl
+## ICoreWebView2FrameContentLoadingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameContentLoadingEventHandler_Vtbl
+## ICoreWebView2FrameCreatedEventArgs
+  Frame(&self) -> windows_core::Result<ICoreWebView2Frame> { pub unsafe fn Frame(&self) -> windows_core::Result<ICoreWebView2Frame> {
+## ICoreWebView2FrameCreatedEventArgs_Vtbl
+## ICoreWebView2FrameCreatedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameCreatedEventHandler_Vtbl
+## ICoreWebView2FrameDOMContentLoadedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameDOMContentLoadedEventHandler_Vtbl
+## ICoreWebView2FrameDestroyedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameDestroyedEventHandler_Vtbl
+## ICoreWebView2FrameInfo
+  Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Source(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Source(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+## ICoreWebView2FrameInfo_Vtbl
+## ICoreWebView2FrameInfo2
+  ParentFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> { pub unsafe fn ParentFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> {
+  FrameId(&self, id: *mut u32) -> windows_core::Result<()> { pub unsafe fn FrameId(&self, id: *mut u32) -> windows_core::Result<()> {
+  FrameKind(&self, kind: *mut COREWEBVIEW2_FRAME_KIND) -> windows_core::Result<()> { pub unsafe fn FrameKind(&self, kind: *mut COREWEBVIEW2_FRAME_KIND) -> windows_core::Result<()> {
+## ICoreWebView2FrameInfo2_Vtbl
+## ICoreWebView2FrameInfoCollection
+  GetIterator( &self, ) -> windows_core::Result<ICoreWebView2FrameInfoCollectionIterator> { ) -> windows_core::Result<ICoreWebView2FrameInfoCollectionIterator> {
+## ICoreWebView2FrameInfoCollection_Vtbl
+## ICoreWebView2FrameInfoCollectionIterator
+  HasCurrent(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasCurrent(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  GetCurrent(&self) -> windows_core::Result<ICoreWebView2FrameInfo> { pub unsafe fn GetCurrent(&self) -> windows_core::Result<ICoreWebView2FrameInfo> {
+  MoveNext(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn MoveNext(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+## ICoreWebView2FrameInfoCollectionIterator_Vtbl
+## ICoreWebView2FrameNameChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameNameChangedEventHandler_Vtbl
+## ICoreWebView2FrameNavigationCompletedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameNavigationCompletedEventHandler_Vtbl
+## ICoreWebView2FrameNavigationStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameNavigationStartingEventHandler_Vtbl
+## ICoreWebView2FramePermissionRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FramePermissionRequestedEventHandler_Vtbl
+## ICoreWebView2FrameScreenCaptureStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameScreenCaptureStartingEventHandler_Vtbl
+## ICoreWebView2FrameWebMessageReceivedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2FrameWebMessageReceivedEventHandler_Vtbl
+## ICoreWebView2GetCookiesCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2GetCookiesCompletedHandler_Vtbl
+## ICoreWebView2GetFaviconCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2GetFaviconCompletedHandler_Vtbl
+## ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler_Vtbl
+## ICoreWebView2GetProcessExtendedInfosCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2GetProcessExtendedInfosCompletedHandler_Vtbl
+## ICoreWebView2HistoryChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2HistoryChangedEventHandler_Vtbl
+## ICoreWebView2HttpHeadersCollectionIterator
+  GetCurrentHeader( &self, name: *mut windows_core::PWSTR, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  HasCurrentHeader( &self, hascurrent: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  MoveNext(&self, hasnext: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn MoveNext(&self, hasnext: *mut windows_core::BOOL) -> windows_core::Result<()> {
+## ICoreWebView2HttpHeadersCollectionIterator_Vtbl
+## ICoreWebView2HttpRequestHeaders
+  GetHeader<P0>( &self, name: P0, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  GetHeaders<P0>( &self, name: P0, ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator>
+  Contains<P0>( &self, name: P0, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  SetHeader<P0, P1>(&self, name: P0, value: P1) -> windows_core::Result<()> pub unsafe fn SetHeader<P0, P1>(&self, name: P0, value: P1) -> windows_core::Result<()>
+  RemoveHeader<P0>(&self, name: P0) -> windows_core::Result<()> pub unsafe fn RemoveHeader<P0>(&self, name: P0) -> windows_core::Result<()>
+  GetIterator( &self, ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> { ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> {
+## ICoreWebView2HttpRequestHeaders_Vtbl
+## ICoreWebView2HttpResponseHeaders
+  AppendHeader<P0, P1>(&self, name: P0, value: P1) -> windows_core::Result<()> pub unsafe fn AppendHeader<P0, P1>(&self, name: P0, value: P1) -> windows_core::Result<()>
+  Contains<P0>( &self, name: P0, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  GetHeader<P0>( &self, name: P0, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  GetHeaders<P0>( &self, name: P0, ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator>
+  GetIterator( &self, ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> { ) -> windows_core::Result<ICoreWebView2HttpHeadersCollectionIterator> {
+## ICoreWebView2HttpResponseHeaders_Vtbl
+## ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler_Vtbl
+## ICoreWebView2IsDocumentPlayingAudioChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2IsDocumentPlayingAudioChangedEventHandler_Vtbl
+## ICoreWebView2IsMutedChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2IsMutedChangedEventHandler_Vtbl
+## ICoreWebView2LaunchingExternalUriSchemeEventArgs
+  Uri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  InitiatingOrigin( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsUserInitiated( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, value: bool) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2LaunchingExternalUriSchemeEventArgs_Vtbl
+## ICoreWebView2LaunchingExternalUriSchemeEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2LaunchingExternalUriSchemeEventHandler_Vtbl
+## ICoreWebView2MoveFocusRequestedEventArgs
+  Reason( &self, reason: *mut COREWEBVIEW2_MOVE_FOCUS_REASON, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2MoveFocusRequestedEventArgs_Vtbl
+## ICoreWebView2MoveFocusRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2MoveFocusRequestedEventHandler_Vtbl
+## ICoreWebView2NavigationCompletedEventArgs
+  IsSuccess(&self, issuccess: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsSuccess(&self, issuccess: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  WebErrorStatus( &self, weberrorstatus: *mut COREWEBVIEW2_WEB_ERROR_STATUS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  NavigationId(&self, navigationid: *mut u64) -> windows_core::Result<()> { pub unsafe fn NavigationId(&self, navigationid: *mut u64) -> windows_core::Result<()> {
+## ICoreWebView2NavigationCompletedEventArgs_Vtbl
+## ICoreWebView2NavigationCompletedEventArgs2
+  HttpStatusCode(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn HttpStatusCode(&self, value: *mut i32) -> windows_core::Result<()> {
+## ICoreWebView2NavigationCompletedEventArgs2_Vtbl
+## ICoreWebView2NavigationCompletedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NavigationCompletedEventHandler_Vtbl
+## ICoreWebView2NavigationStartingEventArgs
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  IsUserInitiated( &self, isuserinitiated: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsRedirected( &self, isredirected: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  RequestHeaders(&self) -> windows_core::Result<ICoreWebView2HttpRequestHeaders> { pub unsafe fn RequestHeaders(&self) -> windows_core::Result<ICoreWebView2HttpRequestHeaders> {
+  Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, cancel: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, cancel: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, cancel: bool) -> windows_core::Result<()> {
+  NavigationId(&self, navigationid: *mut u64) -> windows_core::Result<()> { pub unsafe fn NavigationId(&self, navigationid: *mut u64) -> windows_core::Result<()> {
+## ICoreWebView2NavigationStartingEventArgs_Vtbl
+## ICoreWebView2NavigationStartingEventArgs2
+  AdditionalAllowedFrameAncestors( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAdditionalAllowedFrameAncestors<P0>( &self, value: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2NavigationStartingEventArgs2_Vtbl
+## ICoreWebView2NavigationStartingEventArgs3
+  NavigationKind( &self, value: *mut COREWEBVIEW2_NAVIGATION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2NavigationStartingEventArgs3_Vtbl
+## ICoreWebView2NavigationStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NavigationStartingEventHandler_Vtbl
+## ICoreWebView2NewBrowserVersionAvailableEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NewBrowserVersionAvailableEventHandler_Vtbl
+## ICoreWebView2NewWindowRequestedEventArgs
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetNewWindow<P0>(&self, newwindow: P0) -> windows_core::Result<()> pub unsafe fn SetNewWindow<P0>(&self, newwindow: P0) -> windows_core::Result<()>
+  NewWindow(&self) -> windows_core::Result<ICoreWebView2> { pub unsafe fn NewWindow(&self) -> windows_core::Result<ICoreWebView2> {
+  SetHandled(&self, handled: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, handled: bool) -> windows_core::Result<()> {
+  Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, handled: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  IsUserInitiated( &self, isuserinitiated: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+  WindowFeatures(&self) -> windows_core::Result<ICoreWebView2WindowFeatures> { pub unsafe fn WindowFeatures(&self) -> windows_core::Result<ICoreWebView2WindowFeatures> {
+## ICoreWebView2NewWindowRequestedEventArgs_Vtbl
+## ICoreWebView2NewWindowRequestedEventArgs2
+  Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+## ICoreWebView2NewWindowRequestedEventArgs2_Vtbl
+## ICoreWebView2NewWindowRequestedEventArgs3
+  OriginalSourceFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> { pub unsafe fn OriginalSourceFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> {
+## ICoreWebView2NewWindowRequestedEventArgs3_Vtbl
+## ICoreWebView2NewWindowRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NewWindowRequestedEventHandler_Vtbl
+## ICoreWebView2NonClientRegionChangedEventArgs
+  RegionKind( &self, value: *mut COREWEBVIEW2_NON_CLIENT_REGION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2NonClientRegionChangedEventArgs_Vtbl
+## ICoreWebView2NonClientRegionChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NonClientRegionChangedEventHandler_Vtbl
+## ICoreWebView2Notification
+  add_CloseRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_CloseRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_CloseRequested(&self, token: i64) -> windows_core::Result<()> {
+  ReportShown(&self) -> windows_core::Result<()> { pub unsafe fn ReportShown(&self) -> windows_core::Result<()> {
+  ReportClicked(&self) -> windows_core::Result<()> { pub unsafe fn ReportClicked(&self) -> windows_core::Result<()> {
+  ReportClosed(&self) -> windows_core::Result<()> { pub unsafe fn ReportClosed(&self) -> windows_core::Result<()> {
+  Body(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Body(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Direction( &self, value: *mut COREWEBVIEW2_TEXT_DIRECTION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Language(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Language(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Tag(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Tag(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  IconUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn IconUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Title(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Title(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  BadgeUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn BadgeUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  BodyImageUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn BodyImageUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ShouldRenotify( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  RequiresInteraction( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsSilent(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsSilent(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  Timestamp(&self, value: *mut f64) -> windows_core::Result<()> { pub unsafe fn Timestamp(&self, value: *mut f64) -> windows_core::Result<()> {
+  GetVibrationPattern( &self, count: *mut u32, vibrationpattern: *mut *mut u64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Notification_Vtbl
+## ICoreWebView2NotificationCloseRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NotificationCloseRequestedEventHandler_Vtbl
+## ICoreWebView2NotificationReceivedEventArgs
+  SenderOrigin(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn SenderOrigin(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Notification(&self) -> windows_core::Result<ICoreWebView2Notification> { pub unsafe fn Notification(&self) -> windows_core::Result<ICoreWebView2Notification> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2NotificationReceivedEventArgs_Vtbl
+## ICoreWebView2NotificationReceivedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2NotificationReceivedEventHandler_Vtbl
+## ICoreWebView2ObjectCollection
+  RemoveValueAtIndex(&self, index: u32) -> windows_core::Result<()> { pub unsafe fn RemoveValueAtIndex(&self, index: u32) -> windows_core::Result<()> {
+  InsertValueAtIndex<P1>(&self, index: u32, value: P1) -> windows_core::Result<()> pub unsafe fn InsertValueAtIndex<P1>(&self, index: u32, value: P1) -> windows_core::Result<()>
+## ICoreWebView2ObjectCollection_Vtbl
+## ICoreWebView2ObjectCollectionView
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<windows_core::IUnknown> { ) -> windows_core::Result<windows_core::IUnknown> {
+## ICoreWebView2ObjectCollectionView_Vtbl
+## ICoreWebView2PermissionRequestedEventArgs
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  PermissionKind( &self, permissionkind: *mut COREWEBVIEW2_PERMISSION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsUserInitiated( &self, isuserinitiated: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  State( &self, state: *mut COREWEBVIEW2_PERMISSION_STATE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetState( &self, state: COREWEBVIEW2_PERMISSION_STATE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2PermissionRequestedEventArgs_Vtbl
+## ICoreWebView2PermissionRequestedEventArgs2
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2PermissionRequestedEventArgs2_Vtbl
+## ICoreWebView2PermissionRequestedEventArgs3
+  SavesInProfile( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetSavesInProfile(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetSavesInProfile(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2PermissionRequestedEventArgs3_Vtbl
+## ICoreWebView2PermissionRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2PermissionRequestedEventHandler_Vtbl
+## ICoreWebView2PermissionSetting
+  PermissionKind( &self, value: *mut COREWEBVIEW2_PERMISSION_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PermissionOrigin( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PermissionState( &self, value: *mut COREWEBVIEW2_PERMISSION_STATE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2PermissionSetting_Vtbl
+## ICoreWebView2PermissionSettingCollectionView
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2PermissionSetting> { ) -> windows_core::Result<ICoreWebView2PermissionSetting> {
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+## ICoreWebView2PermissionSettingCollectionView_Vtbl
+## ICoreWebView2PointerInfo
+  PointerKind(&self, pointerkind: *mut u32) -> windows_core::Result<()> { pub unsafe fn PointerKind(&self, pointerkind: *mut u32) -> windows_core::Result<()> {
+  SetPointerKind(&self, pointerkind: u32) -> windows_core::Result<()> { pub unsafe fn SetPointerKind(&self, pointerkind: u32) -> windows_core::Result<()> {
+  PointerId(&self, pointerid: *mut u32) -> windows_core::Result<()> { pub unsafe fn PointerId(&self, pointerid: *mut u32) -> windows_core::Result<()> {
+  SetPointerId(&self, pointerid: u32) -> windows_core::Result<()> { pub unsafe fn SetPointerId(&self, pointerid: u32) -> windows_core::Result<()> {
+  FrameId(&self, frameid: *mut u32) -> windows_core::Result<()> { pub unsafe fn FrameId(&self, frameid: *mut u32) -> windows_core::Result<()> {
+  SetFrameId(&self, frameid: u32) -> windows_core::Result<()> { pub unsafe fn SetFrameId(&self, frameid: u32) -> windows_core::Result<()> {
+  PointerFlags(&self, pointerflags: *mut u32) -> windows_core::Result<()> { pub unsafe fn PointerFlags(&self, pointerflags: *mut u32) -> windows_core::Result<()> {
+  SetPointerFlags(&self, pointerflags: u32) -> windows_core::Result<()> { pub unsafe fn SetPointerFlags(&self, pointerflags: u32) -> windows_core::Result<()> {
+  PointerDeviceRect( &self, pointerdevicerect: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetPointerDeviceRect( &self, pointerdevicerect: windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  DisplayRect( &self, displayrect: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDisplayRect( &self, displayrect: windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PixelLocation( &self, pixellocation: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetPixelLocation( &self, pixellocation: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  HimetricLocation( &self, himetriclocation: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetHimetricLocation( &self, himetriclocation: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PixelLocationRaw( &self, pixellocationraw: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetPixelLocationRaw( &self, pixellocationraw: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  HimetricLocationRaw( &self, himetriclocationraw: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetHimetricLocationRaw( &self, himetriclocationraw: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Time(&self, time: *mut u32) -> windows_core::Result<()> { pub unsafe fn Time(&self, time: *mut u32) -> windows_core::Result<()> {
+  SetTime(&self, time: u32) -> windows_core::Result<()> { pub unsafe fn SetTime(&self, time: u32) -> windows_core::Result<()> {
+  HistoryCount(&self, historycount: *mut u32) -> windows_core::Result<()> { pub unsafe fn HistoryCount(&self, historycount: *mut u32) -> windows_core::Result<()> {
+  SetHistoryCount(&self, historycount: u32) -> windows_core::Result<()> { pub unsafe fn SetHistoryCount(&self, historycount: u32) -> windows_core::Result<()> {
+  InputData(&self, inputdata: *mut i32) -> windows_core::Result<()> { pub unsafe fn InputData(&self, inputdata: *mut i32) -> windows_core::Result<()> {
+  SetInputData(&self, inputdata: i32) -> windows_core::Result<()> { pub unsafe fn SetInputData(&self, inputdata: i32) -> windows_core::Result<()> {
+  KeyStates(&self, keystates: *mut u32) -> windows_core::Result<()> { pub unsafe fn KeyStates(&self, keystates: *mut u32) -> windows_core::Result<()> {
+  SetKeyStates(&self, keystates: u32) -> windows_core::Result<()> { pub unsafe fn SetKeyStates(&self, keystates: u32) -> windows_core::Result<()> {
+  PerformanceCount(&self, performancecount: *mut u64) -> windows_core::Result<()> { pub unsafe fn PerformanceCount(&self, performancecount: *mut u64) -> windows_core::Result<()> {
+  SetPerformanceCount(&self, performancecount: u64) -> windows_core::Result<()> { pub unsafe fn SetPerformanceCount(&self, performancecount: u64) -> windows_core::Result<()> {
+  ButtonChangeKind(&self, buttonchangekind: *mut i32) -> windows_core::Result<()> { pub unsafe fn ButtonChangeKind(&self, buttonchangekind: *mut i32) -> windows_core::Result<()> {
+  SetButtonChangeKind(&self, buttonchangekind: i32) -> windows_core::Result<()> { pub unsafe fn SetButtonChangeKind(&self, buttonchangekind: i32) -> windows_core::Result<()> {
+  PenFlags(&self, penflags: *mut u32) -> windows_core::Result<()> { pub unsafe fn PenFlags(&self, penflags: *mut u32) -> windows_core::Result<()> {
+  SetPenFlags(&self, penflags: u32) -> windows_core::Result<()> { pub unsafe fn SetPenFlags(&self, penflags: u32) -> windows_core::Result<()> {
+  PenMask(&self, penmask: *mut u32) -> windows_core::Result<()> { pub unsafe fn PenMask(&self, penmask: *mut u32) -> windows_core::Result<()> {
+  SetPenMask(&self, penmask: u32) -> windows_core::Result<()> { pub unsafe fn SetPenMask(&self, penmask: u32) -> windows_core::Result<()> {
+  PenPressure(&self, penpressure: *mut u32) -> windows_core::Result<()> { pub unsafe fn PenPressure(&self, penpressure: *mut u32) -> windows_core::Result<()> {
+  SetPenPressure(&self, penpressure: u32) -> windows_core::Result<()> { pub unsafe fn SetPenPressure(&self, penpressure: u32) -> windows_core::Result<()> {
+  PenRotation(&self, penrotation: *mut u32) -> windows_core::Result<()> { pub unsafe fn PenRotation(&self, penrotation: *mut u32) -> windows_core::Result<()> {
+  SetPenRotation(&self, penrotation: u32) -> windows_core::Result<()> { pub unsafe fn SetPenRotation(&self, penrotation: u32) -> windows_core::Result<()> {
+  PenTiltX(&self, pentiltx: *mut i32) -> windows_core::Result<()> { pub unsafe fn PenTiltX(&self, pentiltx: *mut i32) -> windows_core::Result<()> {
+  SetPenTiltX(&self, pentiltx: i32) -> windows_core::Result<()> { pub unsafe fn SetPenTiltX(&self, pentiltx: i32) -> windows_core::Result<()> {
+  PenTiltY(&self, pentilty: *mut i32) -> windows_core::Result<()> { pub unsafe fn PenTiltY(&self, pentilty: *mut i32) -> windows_core::Result<()> {
+  SetPenTiltY(&self, pentilty: i32) -> windows_core::Result<()> { pub unsafe fn SetPenTiltY(&self, pentilty: i32) -> windows_core::Result<()> {
+  TouchFlags(&self, touchflags: *mut u32) -> windows_core::Result<()> { pub unsafe fn TouchFlags(&self, touchflags: *mut u32) -> windows_core::Result<()> {
+  SetTouchFlags(&self, touchflags: u32) -> windows_core::Result<()> { pub unsafe fn SetTouchFlags(&self, touchflags: u32) -> windows_core::Result<()> {
+  TouchMask(&self, touchmask: *mut u32) -> windows_core::Result<()> { pub unsafe fn TouchMask(&self, touchmask: *mut u32) -> windows_core::Result<()> {
+  SetTouchMask(&self, touchmask: u32) -> windows_core::Result<()> { pub unsafe fn SetTouchMask(&self, touchmask: u32) -> windows_core::Result<()> {
+  TouchContact( &self, touchcontact: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetTouchContact( &self, touchcontact: windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  TouchContactRaw( &self, touchcontactraw: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetTouchContactRaw( &self, touchcontactraw: windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  TouchOrientation(&self, touchorientation: *mut u32) -> windows_core::Result<()> { pub unsafe fn TouchOrientation(&self, touchorientation: *mut u32) -> windows_core::Result<()> {
+  SetTouchOrientation(&self, touchorientation: u32) -> windows_core::Result<()> { pub unsafe fn SetTouchOrientation(&self, touchorientation: u32) -> windows_core::Result<()> {
+  TouchPressure(&self, touchpressure: *mut u32) -> windows_core::Result<()> { pub unsafe fn TouchPressure(&self, touchpressure: *mut u32) -> windows_core::Result<()> {
+  SetTouchPressure(&self, touchpressure: u32) -> windows_core::Result<()> { pub unsafe fn SetTouchPressure(&self, touchpressure: u32) -> windows_core::Result<()> {
+## ICoreWebView2PointerInfo_Vtbl
+## ICoreWebView2PrintCompletedHandler
+  Invoke( &self, errorcode: windows_core::HRESULT, result: COREWEBVIEW2_PRINT_STATUS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2PrintCompletedHandler_Vtbl
+## ICoreWebView2PrintSettings
+  Orientation( &self, orientation: *mut COREWEBVIEW2_PRINT_ORIENTATION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetOrientation( &self, orientation: COREWEBVIEW2_PRINT_ORIENTATION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ScaleFactor(&self, scalefactor: *mut f64) -> windows_core::Result<()> { pub unsafe fn ScaleFactor(&self, scalefactor: *mut f64) -> windows_core::Result<()> {
+  SetScaleFactor(&self, scalefactor: f64) -> windows_core::Result<()> { pub unsafe fn SetScaleFactor(&self, scalefactor: f64) -> windows_core::Result<()> {
+  PageWidth(&self, pagewidth: *mut f64) -> windows_core::Result<()> { pub unsafe fn PageWidth(&self, pagewidth: *mut f64) -> windows_core::Result<()> {
+  SetPageWidth(&self, pagewidth: f64) -> windows_core::Result<()> { pub unsafe fn SetPageWidth(&self, pagewidth: f64) -> windows_core::Result<()> {
+  PageHeight(&self, pageheight: *mut f64) -> windows_core::Result<()> { pub unsafe fn PageHeight(&self, pageheight: *mut f64) -> windows_core::Result<()> {
+  SetPageHeight(&self, pageheight: f64) -> windows_core::Result<()> { pub unsafe fn SetPageHeight(&self, pageheight: f64) -> windows_core::Result<()> {
+  MarginTop(&self, margintop: *mut f64) -> windows_core::Result<()> { pub unsafe fn MarginTop(&self, margintop: *mut f64) -> windows_core::Result<()> {
+  SetMarginTop(&self, margintop: f64) -> windows_core::Result<()> { pub unsafe fn SetMarginTop(&self, margintop: f64) -> windows_core::Result<()> {
+  MarginBottom(&self, marginbottom: *mut f64) -> windows_core::Result<()> { pub unsafe fn MarginBottom(&self, marginbottom: *mut f64) -> windows_core::Result<()> {
+  SetMarginBottom(&self, marginbottom: f64) -> windows_core::Result<()> { pub unsafe fn SetMarginBottom(&self, marginbottom: f64) -> windows_core::Result<()> {
+  MarginLeft(&self, marginleft: *mut f64) -> windows_core::Result<()> { pub unsafe fn MarginLeft(&self, marginleft: *mut f64) -> windows_core::Result<()> {
+  SetMarginLeft(&self, marginleft: f64) -> windows_core::Result<()> { pub unsafe fn SetMarginLeft(&self, marginleft: f64) -> windows_core::Result<()> {
+  MarginRight(&self, marginright: *mut f64) -> windows_core::Result<()> { pub unsafe fn MarginRight(&self, marginright: *mut f64) -> windows_core::Result<()> {
+  SetMarginRight(&self, marginright: f64) -> windows_core::Result<()> { pub unsafe fn SetMarginRight(&self, marginright: f64) -> windows_core::Result<()> {
+  ShouldPrintBackgrounds( &self, shouldprintbackgrounds: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldPrintBackgrounds( &self, shouldprintbackgrounds: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ShouldPrintSelectionOnly( &self, shouldprintselectiononly: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldPrintSelectionOnly( &self, shouldprintselectiononly: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ShouldPrintHeaderAndFooter( &self, shouldprintheaderandfooter: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetShouldPrintHeaderAndFooter( &self, shouldprintheaderandfooter: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  HeaderTitle( &self, headertitle: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetHeaderTitle<P0>(&self, headertitle: P0) -> windows_core::Result<()> pub unsafe fn SetHeaderTitle<P0>(&self, headertitle: P0) -> windows_core::Result<()>
+  FooterUri( &self, footeruri: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetFooterUri<P0>(&self, footeruri: P0) -> windows_core::Result<()> pub unsafe fn SetFooterUri<P0>(&self, footeruri: P0) -> windows_core::Result<()>
+## ICoreWebView2PrintSettings_Vtbl
+## ICoreWebView2PrintSettings2
+  PageRanges(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn PageRanges(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetPageRanges<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetPageRanges<P0>(&self, value: P0) -> windows_core::Result<()>
+  PagesPerSide(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn PagesPerSide(&self, value: *mut i32) -> windows_core::Result<()> {
+  SetPagesPerSide(&self, value: i32) -> windows_core::Result<()> { pub unsafe fn SetPagesPerSide(&self, value: i32) -> windows_core::Result<()> {
+  Copies(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn Copies(&self, value: *mut i32) -> windows_core::Result<()> {
+  SetCopies(&self, value: i32) -> windows_core::Result<()> { pub unsafe fn SetCopies(&self, value: i32) -> windows_core::Result<()> {
+  Collation( &self, value: *mut COREWEBVIEW2_PRINT_COLLATION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetCollation( &self, value: COREWEBVIEW2_PRINT_COLLATION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ColorMode( &self, value: *mut COREWEBVIEW2_PRINT_COLOR_MODE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetColorMode( &self, value: COREWEBVIEW2_PRINT_COLOR_MODE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Duplex(&self, value: *mut COREWEBVIEW2_PRINT_DUPLEX) -> windows_core::Result<()> { pub unsafe fn Duplex(&self, value: *mut COREWEBVIEW2_PRINT_DUPLEX) -> windows_core::Result<()> {
+  SetDuplex(&self, value: COREWEBVIEW2_PRINT_DUPLEX) -> windows_core::Result<()> { pub unsafe fn SetDuplex(&self, value: COREWEBVIEW2_PRINT_DUPLEX) -> windows_core::Result<()> {
+  MediaSize( &self, value: *mut COREWEBVIEW2_PRINT_MEDIA_SIZE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetMediaSize( &self, value: COREWEBVIEW2_PRINT_MEDIA_SIZE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PrinterName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn PrinterName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetPrinterName<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetPrinterName<P0>(&self, value: P0) -> windows_core::Result<()>
+## ICoreWebView2PrintSettings2_Vtbl
+## ICoreWebView2PrintToPdfCompletedHandler
+  Invoke( &self, errorcode: windows_core::HRESULT, result: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2PrintToPdfCompletedHandler_Vtbl
+## ICoreWebView2PrintToPdfStreamCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2PrintToPdfStreamCompletedHandler_Vtbl
+## ICoreWebView2ProcessExtendedInfo
+  ProcessInfo(&self) -> windows_core::Result<ICoreWebView2ProcessInfo> { pub unsafe fn ProcessInfo(&self) -> windows_core::Result<ICoreWebView2ProcessInfo> {
+  AssociatedFrameInfos( &self, ) -> windows_core::Result<ICoreWebView2FrameInfoCollection> { ) -> windows_core::Result<ICoreWebView2FrameInfoCollection> {
+## ICoreWebView2ProcessExtendedInfo_Vtbl
+## ICoreWebView2ProcessExtendedInfoCollection
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2ProcessExtendedInfo> { ) -> windows_core::Result<ICoreWebView2ProcessExtendedInfo> {
+## ICoreWebView2ProcessExtendedInfoCollection_Vtbl
+## ICoreWebView2ProcessFailedEventArgs
+  ProcessFailedKind( &self, value: *mut COREWEBVIEW2_PROCESS_FAILED_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ProcessFailedEventArgs_Vtbl
+## ICoreWebView2ProcessFailedEventArgs2
+  Reason( &self, reason: *mut COREWEBVIEW2_PROCESS_FAILED_REASON, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ExitCode(&self, exitcode: *mut i32) -> windows_core::Result<()> { pub unsafe fn ExitCode(&self, exitcode: *mut i32) -> windows_core::Result<()> {
+  ProcessDescription( &self, processdescription: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  FrameInfosForFailedProcess( &self, ) -> windows_core::Result<ICoreWebView2FrameInfoCollection> { ) -> windows_core::Result<ICoreWebView2FrameInfoCollection> {
+## ICoreWebView2ProcessFailedEventArgs2_Vtbl
+## ICoreWebView2ProcessFailedEventArgs3
+  FailureSourceModulePath( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ProcessFailedEventArgs3_Vtbl
+## ICoreWebView2ProcessFailedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ProcessFailedEventHandler_Vtbl
+## ICoreWebView2ProcessInfo
+  ProcessId(&self, value: *mut i32) -> windows_core::Result<()> { pub unsafe fn ProcessId(&self, value: *mut i32) -> windows_core::Result<()> {
+  Kind(&self, kind: *mut COREWEBVIEW2_PROCESS_KIND) -> windows_core::Result<()> { pub unsafe fn Kind(&self, kind: *mut COREWEBVIEW2_PROCESS_KIND) -> windows_core::Result<()> {
+## ICoreWebView2ProcessInfo_Vtbl
+## ICoreWebView2ProcessInfoCollection
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, ) -> windows_core::Result<ICoreWebView2ProcessInfo> { ) -> windows_core::Result<ICoreWebView2ProcessInfo> {
+## ICoreWebView2ProcessInfoCollection_Vtbl
+## ICoreWebView2ProcessInfosChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ProcessInfosChangedEventHandler_Vtbl
+## ICoreWebView2Profile
+  ProfileName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn ProfileName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  IsInPrivateModeEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ProfilePath(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn ProfilePath(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  DefaultDownloadFolderPath( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDefaultDownloadFolderPath<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetDefaultDownloadFolderPath<P0>(&self, value: P0) -> windows_core::Result<()>
+  PreferredColorScheme( &self, value: *mut COREWEBVIEW2_PREFERRED_COLOR_SCHEME, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetPreferredColorScheme( &self, value: COREWEBVIEW2_PREFERRED_COLOR_SCHEME, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Profile_Vtbl
+## ICoreWebView2Profile2
+  ClearBrowsingData<P1>( &self, datakinds: COREWEBVIEW2_BROWSING_DATA_KINDS, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  ClearBrowsingDataInTimeRange<P3>( &self, datakinds: COREWEBVIEW2_BROWSING_DATA_KINDS, starttime: f64, endtime: f64, handler: P3, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  ClearBrowsingDataAll<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn ClearBrowsingDataAll<P0>(&self, handler: P0) -> windows_core::Result<()>
+## ICoreWebView2Profile2_Vtbl
+## ICoreWebView2Profile3
+  PreferredTrackingPreventionLevel( &self, value: *mut COREWEBVIEW2_TRACKING_PREVENTION_LEVEL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetPreferredTrackingPreventionLevel( &self, value: COREWEBVIEW2_TRACKING_PREVENTION_LEVEL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Profile3_Vtbl
+## ICoreWebView2Profile4
+  SetPermissionState<P1, P3>( &self, permissionkind: COREWEBVIEW2_PERMISSION_KIND, origin: P1, state: COREWEBVIEW2_PERMISSION_STATE, handler: P3, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  GetNonDefaultPermissionSettings<P0>( &self, handler: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2Profile4_Vtbl
+## ICoreWebView2Profile5
+  CookieManager(&self) -> windows_core::Result<ICoreWebView2CookieManager> { pub unsafe fn CookieManager(&self) -> windows_core::Result<ICoreWebView2CookieManager> {
+## ICoreWebView2Profile5_Vtbl
+## ICoreWebView2Profile6
+  IsPasswordAutosaveEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsPasswordAutosaveEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsPasswordAutosaveEnabled(&self, value: bool) -> windows_core::Result<()> {
+  IsGeneralAutofillEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsGeneralAutofillEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsGeneralAutofillEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Profile6_Vtbl
+## ICoreWebView2Profile7
+  AddBrowserExtension<P0, P1>( &self, extensionfolderpath: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  GetBrowserExtensions<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn GetBrowserExtensions<P0>(&self, handler: P0) -> windows_core::Result<()>
+## ICoreWebView2Profile7_Vtbl
+## ICoreWebView2Profile8
+  Delete(&self) -> windows_core::Result<()> { pub unsafe fn Delete(&self) -> windows_core::Result<()> {
+  add_Deleted<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_Deleted(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_Deleted(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2Profile8_Vtbl
+## ICoreWebView2ProfileAddBrowserExtensionCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2ProfileAddBrowserExtensionCompletedHandler_Vtbl
+## ICoreWebView2ProfileDeletedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ProfileDeletedEventHandler_Vtbl
+## ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler_Vtbl
+## ICoreWebView2RasterizationScaleChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2RasterizationScaleChangedEventHandler_Vtbl
+## ICoreWebView2RegionRectCollectionView
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, value: *mut windows::Win32::Foundation::RECT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2RegionRectCollectionView_Vtbl
+## ICoreWebView2SaveAsUIShowingEventArgs
+  ContentMimeType( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetCancel(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, value: bool) -> windows_core::Result<()> {
+  Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetSuppressDefaultDialog(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetSuppressDefaultDialog(&self, value: bool) -> windows_core::Result<()> {
+  SuppressDefaultDialog( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+  SetSaveAsFilePath<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetSaveAsFilePath<P0>(&self, value: P0) -> windows_core::Result<()>
+  SaveAsFilePath( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAllowReplace(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetAllowReplace(&self, value: bool) -> windows_core::Result<()> {
+  AllowReplace(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn AllowReplace(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetKind(&self, value: COREWEBVIEW2_SAVE_AS_KIND) -> windows_core::Result<()> { pub unsafe fn SetKind(&self, value: COREWEBVIEW2_SAVE_AS_KIND) -> windows_core::Result<()> {
+  Kind(&self, value: *mut COREWEBVIEW2_SAVE_AS_KIND) -> windows_core::Result<()> { pub unsafe fn Kind(&self, value: *mut COREWEBVIEW2_SAVE_AS_KIND) -> windows_core::Result<()> {
+## ICoreWebView2SaveAsUIShowingEventArgs_Vtbl
+## ICoreWebView2SaveAsUIShowingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2SaveAsUIShowingEventHandler_Vtbl
+## ICoreWebView2SaveFileSecurityCheckStartingEventArgs
+  CancelSave(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn CancelSave(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancelSave(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetCancelSave(&self, value: bool) -> windows_core::Result<()> {
+  DocumentOriginUri( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  FileExtension( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  FilePath(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn FilePath(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SuppressDefaultPolicy( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetSuppressDefaultPolicy(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetSuppressDefaultPolicy(&self, value: bool) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2SaveFileSecurityCheckStartingEventArgs_Vtbl
+## ICoreWebView2SaveFileSecurityCheckStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2SaveFileSecurityCheckStartingEventHandler_Vtbl
+## ICoreWebView2ScreenCaptureStartingEventArgs
+  Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Cancel(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetCancel(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetCancel(&self, value: bool) -> windows_core::Result<()> {
+  Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn Handled(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetHandled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetHandled(&self, value: bool) -> windows_core::Result<()> {
+  OriginalSourceFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> { pub unsafe fn OriginalSourceFrameInfo(&self) -> windows_core::Result<ICoreWebView2FrameInfo> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2ScreenCaptureStartingEventArgs_Vtbl
+## ICoreWebView2ScreenCaptureStartingEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ScreenCaptureStartingEventHandler_Vtbl
+## ICoreWebView2ScriptDialogOpeningEventArgs
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Kind( &self, kind: *mut COREWEBVIEW2_SCRIPT_DIALOG_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Message(&self, message: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Message(&self, message: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Accept(&self) -> windows_core::Result<()> { pub unsafe fn Accept(&self) -> windows_core::Result<()> {
+  DefaultText( &self, defaulttext: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ResultText( &self, resulttext: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetResultText<P0>(&self, resulttext: P0) -> windows_core::Result<()> pub unsafe fn SetResultText<P0>(&self, resulttext: P0) -> windows_core::Result<()>
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2ScriptDialogOpeningEventArgs_Vtbl
+## ICoreWebView2ScriptDialogOpeningEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ScriptDialogOpeningEventHandler_Vtbl
+## ICoreWebView2ScriptException
+  LineNumber(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn LineNumber(&self, value: *mut u32) -> windows_core::Result<()> {
+  ColumnNumber(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn ColumnNumber(&self, value: *mut u32) -> windows_core::Result<()> {
+  Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Name(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  Message(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Message(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ToJson(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn ToJson(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+## ICoreWebView2ScriptException_Vtbl
+## ICoreWebView2ServerCertificateErrorDetectedEventArgs
+  ErrorStatus( &self, value: *mut COREWEBVIEW2_WEB_ERROR_STATUS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  RequestUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn RequestUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  ServerCertificate(&self) -> windows_core::Result<ICoreWebView2Certificate> { pub unsafe fn ServerCertificate(&self) -> windows_core::Result<ICoreWebView2Certificate> {
+  Action( &self, value: *mut COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAction( &self, value: COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+## ICoreWebView2ServerCertificateErrorDetectedEventArgs_Vtbl
+## ICoreWebView2ServerCertificateErrorDetectedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ServerCertificateErrorDetectedEventHandler_Vtbl
+## ICoreWebView2SetPermissionStateCompletedHandler
+  Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> { pub unsafe fn Invoke(&self, errorcode: windows_core::HRESULT) -> windows_core::Result<()> {
+## ICoreWebView2SetPermissionStateCompletedHandler_Vtbl
+## ICoreWebView2Settings
+  IsScriptEnabled( &self, isscriptenabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsScriptEnabled(&self, isscriptenabled: bool) -> windows_core::Result<()> { pub unsafe fn SetIsScriptEnabled(&self, isscriptenabled: bool) -> windows_core::Result<()> {
+  IsWebMessageEnabled( &self, iswebmessageenabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsWebMessageEnabled( &self, iswebmessageenabled: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  AreDefaultScriptDialogsEnabled( &self, aredefaultscriptdialogsenabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreDefaultScriptDialogsEnabled( &self, aredefaultscriptdialogsenabled: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsStatusBarEnabled( &self, isstatusbarenabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsStatusBarEnabled( &self, isstatusbarenabled: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  AreDevToolsEnabled( &self, aredevtoolsenabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreDevToolsEnabled( &self, aredevtoolsenabled: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  AreDefaultContextMenusEnabled( &self, enabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreDefaultContextMenusEnabled( &self, enabled: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  AreHostObjectsAllowed( &self, allowed: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreHostObjectsAllowed(&self, allowed: bool) -> windows_core::Result<()> { pub unsafe fn SetAreHostObjectsAllowed(&self, allowed: bool) -> windows_core::Result<()> {
+  IsZoomControlEnabled( &self, enabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsZoomControlEnabled(&self, enabled: bool) -> windows_core::Result<()> { pub unsafe fn SetIsZoomControlEnabled(&self, enabled: bool) -> windows_core::Result<()> {
+  IsBuiltInErrorPageEnabled( &self, enabled: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsBuiltInErrorPageEnabled(&self, enabled: bool) -> windows_core::Result<()> { pub unsafe fn SetIsBuiltInErrorPageEnabled(&self, enabled: bool) -> windows_core::Result<()> {
+## ICoreWebView2Settings_Vtbl
+## ICoreWebView2Settings2
+  UserAgent(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn UserAgent(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetUserAgent<P0>(&self, value: P0) -> windows_core::Result<()> pub unsafe fn SetUserAgent<P0>(&self, value: P0) -> windows_core::Result<()>
+## ICoreWebView2Settings2_Vtbl
+## ICoreWebView2Settings3
+  AreBrowserAcceleratorKeysEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetAreBrowserAcceleratorKeysEnabled( &self, value: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Settings3_Vtbl
+## ICoreWebView2Settings4
+  IsPasswordAutosaveEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsPasswordAutosaveEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsPasswordAutosaveEnabled(&self, value: bool) -> windows_core::Result<()> {
+  IsGeneralAutofillEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsGeneralAutofillEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsGeneralAutofillEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Settings4_Vtbl
+## ICoreWebView2Settings5
+  IsPinchZoomEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsPinchZoomEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsPinchZoomEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Settings5_Vtbl
+## ICoreWebView2Settings6
+  IsSwipeNavigationEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsSwipeNavigationEnabled(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsSwipeNavigationEnabled(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Settings6_Vtbl
+## ICoreWebView2Settings7
+  HiddenPdfToolbarItems( &self, value: *mut COREWEBVIEW2_PDF_TOOLBAR_ITEMS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetHiddenPdfToolbarItems( &self, value: COREWEBVIEW2_PDF_TOOLBAR_ITEMS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Settings7_Vtbl
+## ICoreWebView2Settings8
+  IsReputationCheckingRequired( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsReputationCheckingRequired(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsReputationCheckingRequired(&self, value: bool) -> windows_core::Result<()> {
+## ICoreWebView2Settings8_Vtbl
+## ICoreWebView2Settings9
+  IsNonClientRegionSupportEnabled( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetIsNonClientRegionSupportEnabled( &self, value: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2Settings9_Vtbl
+## ICoreWebView2SharedBuffer
+  Size(&self, value: *mut u64) -> windows_core::Result<()> { pub unsafe fn Size(&self, value: *mut u64) -> windows_core::Result<()> {
+  Buffer(&self, value: *mut *mut u8) -> windows_core::Result<()> { pub unsafe fn Buffer(&self, value: *mut *mut u8) -> windows_core::Result<()> {
+  OpenStream(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> { pub unsafe fn OpenStream(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> {
+  FileMappingHandle( &self, value: *mut windows::Win32::Foundation::HANDLE, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  Close(&self) -> windows_core::Result<()> { pub unsafe fn Close(&self) -> windows_core::Result<()> {
+## ICoreWebView2SharedBuffer_Vtbl
+## ICoreWebView2ShowSaveAsUICompletedHandler
+  Invoke( &self, errorcode: windows_core::HRESULT, result: COREWEBVIEW2_SAVE_AS_UI_RESULT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2ShowSaveAsUICompletedHandler_Vtbl
+## ICoreWebView2SourceChangedEventArgs
+  IsNewDocument(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsNewDocument(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+## ICoreWebView2SourceChangedEventArgs_Vtbl
+## ICoreWebView2SourceChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2SourceChangedEventHandler_Vtbl
+## ICoreWebView2StateChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2StateChangedEventHandler_Vtbl
+## ICoreWebView2StatusBarTextChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2StatusBarTextChangedEventHandler_Vtbl
+## ICoreWebView2StringCollection
+  Count(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Count(&self, value: *mut u32) -> windows_core::Result<()> {
+  GetValueAtIndex( &self, index: u32, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2StringCollection_Vtbl
+## ICoreWebView2TrySuspendCompletedHandler
+  Invoke( &self, errorcode: windows_core::HRESULT, result: bool, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2TrySuspendCompletedHandler_Vtbl
+## ICoreWebView2WebMessageReceivedEventArgs
+  Source(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Source(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  WebMessageAsJson( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  TryGetWebMessageAsString( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2WebMessageReceivedEventArgs_Vtbl
+## ICoreWebView2WebMessageReceivedEventArgs2
+  AdditionalObjects( &self, ) -> windows_core::Result<ICoreWebView2ObjectCollectionView> { ) -> windows_core::Result<ICoreWebView2ObjectCollectionView> {
+## ICoreWebView2WebMessageReceivedEventArgs2_Vtbl
+## ICoreWebView2WebMessageReceivedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2WebMessageReceivedEventHandler_Vtbl
+## ICoreWebView2WebResourceRequest
+  Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Uri(&self, uri: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetUri<P0>(&self, uri: P0) -> windows_core::Result<()> pub unsafe fn SetUri<P0>(&self, uri: P0) -> windows_core::Result<()>
+  Method(&self, method: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn Method(&self, method: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  SetMethod<P0>(&self, method: P0) -> windows_core::Result<()> pub unsafe fn SetMethod<P0>(&self, method: P0) -> windows_core::Result<()>
+  Content(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> { pub unsafe fn Content(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> {
+  SetContent<P0>(&self, content: P0) -> windows_core::Result<()> pub unsafe fn SetContent<P0>(&self, content: P0) -> windows_core::Result<()>
+  Headers(&self) -> windows_core::Result<ICoreWebView2HttpRequestHeaders> { pub unsafe fn Headers(&self) -> windows_core::Result<ICoreWebView2HttpRequestHeaders> {
+## ICoreWebView2WebResourceRequest_Vtbl
+## ICoreWebView2WebResourceRequestedEventArgs
+  Request(&self) -> windows_core::Result<ICoreWebView2WebResourceRequest> { pub unsafe fn Request(&self) -> windows_core::Result<ICoreWebView2WebResourceRequest> {
+  Response(&self) -> windows_core::Result<ICoreWebView2WebResourceResponse> { pub unsafe fn Response(&self) -> windows_core::Result<ICoreWebView2WebResourceResponse> {
+  SetResponse<P0>(&self, response: P0) -> windows_core::Result<()> pub unsafe fn SetResponse<P0>(&self, response: P0) -> windows_core::Result<()>
+  GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> { pub unsafe fn GetDeferral(&self) -> windows_core::Result<ICoreWebView2Deferral> {
+  ResourceContext( &self, context: *mut COREWEBVIEW2_WEB_RESOURCE_CONTEXT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2WebResourceRequestedEventArgs_Vtbl
+## ICoreWebView2WebResourceRequestedEventArgs2
+  RequestedSourceKind( &self, value: *mut COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2WebResourceRequestedEventArgs2_Vtbl
+## ICoreWebView2WebResourceRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2WebResourceRequestedEventHandler_Vtbl
+## ICoreWebView2WebResourceResponse
+  Content(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> { pub unsafe fn Content(&self) -> windows_core::Result<windows::Win32::System::Com::IStream> {
+  SetContent<P0>(&self, content: P0) -> windows_core::Result<()> pub unsafe fn SetContent<P0>(&self, content: P0) -> windows_core::Result<()>
+  Headers(&self) -> windows_core::Result<ICoreWebView2HttpResponseHeaders> { pub unsafe fn Headers(&self) -> windows_core::Result<ICoreWebView2HttpResponseHeaders> {
+  StatusCode(&self, statuscode: *mut i32) -> windows_core::Result<()> { pub unsafe fn StatusCode(&self, statuscode: *mut i32) -> windows_core::Result<()> {
+  SetStatusCode(&self, statuscode: i32) -> windows_core::Result<()> { pub unsafe fn SetStatusCode(&self, statuscode: i32) -> windows_core::Result<()> {
+  ReasonPhrase( &self, reasonphrase: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetReasonPhrase<P0>(&self, reasonphrase: P0) -> windows_core::Result<()> pub unsafe fn SetReasonPhrase<P0>(&self, reasonphrase: P0) -> windows_core::Result<()>
+## ICoreWebView2WebResourceResponse_Vtbl
+## ICoreWebView2WebResourceResponseReceivedEventArgs
+  Request(&self) -> windows_core::Result<ICoreWebView2WebResourceRequest> { pub unsafe fn Request(&self) -> windows_core::Result<ICoreWebView2WebResourceRequest> {
+  Response(&self) -> windows_core::Result<ICoreWebView2WebResourceResponseView> { pub unsafe fn Response(&self) -> windows_core::Result<ICoreWebView2WebResourceResponseView> {
+## ICoreWebView2WebResourceResponseReceivedEventArgs_Vtbl
+## ICoreWebView2WebResourceResponseReceivedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2WebResourceResponseReceivedEventHandler_Vtbl
+## ICoreWebView2WebResourceResponseView
+  Headers(&self) -> windows_core::Result<ICoreWebView2HttpResponseHeaders> { pub unsafe fn Headers(&self) -> windows_core::Result<ICoreWebView2HttpResponseHeaders> {
+  StatusCode(&self, statuscode: *mut i32) -> windows_core::Result<()> { pub unsafe fn StatusCode(&self, statuscode: *mut i32) -> windows_core::Result<()> {
+  ReasonPhrase( &self, reasonphrase: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  GetContent<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn GetContent<P0>(&self, handler: P0) -> windows_core::Result<()>
+## ICoreWebView2WebResourceResponseView_Vtbl
+## ICoreWebView2WebResourceResponseViewGetContentCompletedHandler
+  Invoke<P1>( &self, errorcode: windows_core::HRESULT, result: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2WebResourceResponseViewGetContentCompletedHandler_Vtbl
+## ICoreWebView2WindowCloseRequestedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2WindowCloseRequestedEventHandler_Vtbl
+## ICoreWebView2WindowFeatures
+  HasPosition(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasPosition(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  HasSize(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn HasSize(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  Left(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Left(&self, value: *mut u32) -> windows_core::Result<()> {
+  Top(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Top(&self, value: *mut u32) -> windows_core::Result<()> {
+  Height(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Height(&self, value: *mut u32) -> windows_core::Result<()> {
+  Width(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn Width(&self, value: *mut u32) -> windows_core::Result<()> {
+  ShouldDisplayMenuBar( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ShouldDisplayStatus( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ShouldDisplayToolbar( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ShouldDisplayScrollBars( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2WindowFeatures_Vtbl
+## ICoreWebView2ZoomFactorChangedEventHandler
+  Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()> pub unsafe fn Invoke<P0, P1>(&self, sender: P0, args: P1) -> windows_core::Result<()>
+## ICoreWebView2ZoomFactorChangedEventHandler_Vtbl
+## ICoreWebView2_10
+  add_BasicAuthenticationRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_BasicAuthenticationRequested( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_10_Vtbl
+## ICoreWebView2_11
+  CallDevToolsProtocolMethodForSession<P0, P1, P2, P3>( &self, sessionid: P0, methodname: P1, parametersasjson: P2, handler: P3, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  add_ContextMenuRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ContextMenuRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ContextMenuRequested(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_11_Vtbl
+## ICoreWebView2_12
+  add_StatusBarTextChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_StatusBarTextChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_StatusBarTextChanged(&self, token: i64) -> windows_core::Result<()> {
+  StatusBarText( &self, value: *mut windows_core::PWSTR, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_12_Vtbl
+## ICoreWebView2_13
+  Profile(&self) -> windows_core::Result<ICoreWebView2Profile> { pub unsafe fn Profile(&self) -> windows_core::Result<ICoreWebView2Profile> {
+## ICoreWebView2_13_Vtbl
+## ICoreWebView2_14
+  add_ServerCertificateErrorDetected<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ServerCertificateErrorDetected( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  ClearServerCertificateErrorActions<P0>( &self, handler: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_14_Vtbl
+## ICoreWebView2_15
+  add_FaviconChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_FaviconChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_FaviconChanged(&self, token: i64) -> windows_core::Result<()> {
+  FaviconUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> { pub unsafe fn FaviconUri(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+  GetFavicon<P1>( &self, format: COREWEBVIEW2_FAVICON_IMAGE_FORMAT, completedhandler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_15_Vtbl
+## ICoreWebView2_16
+  Print<P0, P1>(&self, printsettings: P0, handler: P1) -> windows_core::Result<()> pub unsafe fn Print<P0, P1>(&self, printsettings: P0, handler: P1) -> windows_core::Result<()>
+  ShowPrintUI( &self, printdialogkind: COREWEBVIEW2_PRINT_DIALOG_KIND, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  PrintToPdfStream<P0, P1>( &self, printsettings: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_16_Vtbl
+## ICoreWebView2_17
+  PostSharedBufferToScript<P0, P2>( &self, sharedbuffer: P0, access: COREWEBVIEW2_SHARED_BUFFER_ACCESS, additionaldataasjson: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_17_Vtbl
+## ICoreWebView2_18
+  add_LaunchingExternalUriScheme<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_LaunchingExternalUriScheme(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_LaunchingExternalUriScheme(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_18_Vtbl
+## ICoreWebView2_19
+  MemoryUsageTargetLevel( &self, value: *mut COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetMemoryUsageTargetLevel( &self, value: COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_19_Vtbl
+## ICoreWebView2_2
+  add_WebResourceResponseReceived<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_WebResourceResponseReceived( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  NavigateWithWebResourceRequest<P0>(&self, request: P0) -> windows_core::Result<()> pub unsafe fn NavigateWithWebResourceRequest<P0>(&self, request: P0) -> windows_core::Result<()>
+  add_DOMContentLoaded<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DOMContentLoaded(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_DOMContentLoaded(&self, token: i64) -> windows_core::Result<()> {
+  CookieManager(&self) -> windows_core::Result<ICoreWebView2CookieManager> { pub unsafe fn CookieManager(&self) -> windows_core::Result<ICoreWebView2CookieManager> {
+  Environment(&self) -> windows_core::Result<ICoreWebView2Environment> { pub unsafe fn Environment(&self) -> windows_core::Result<ICoreWebView2Environment> {
+## ICoreWebView2_2_Vtbl
+## ICoreWebView2_20
+  FrameId(&self, value: *mut u32) -> windows_core::Result<()> { pub unsafe fn FrameId(&self, value: *mut u32) -> windows_core::Result<()> {
+## ICoreWebView2_20_Vtbl
+## ICoreWebView2_21
+  ExecuteScriptWithResult<P0, P1>( &self, javascript: P0, handler: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_21_Vtbl
+## ICoreWebView2_22
+  AddWebResourceRequestedFilterWithRequestSourceKinds<P0>( &self, uri: P0, resourcecontext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, requestsourcekinds: COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  RemoveWebResourceRequestedFilterWithRequestSourceKinds<P0>( &self, uri: P0, resourcecontext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, requestsourcekinds: COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_22_Vtbl
+## ICoreWebView2_23
+  PostWebMessageAsJsonWithAdditionalObjects<P0, P1>( &self, webmessageasjson: P0, additionalobjects: P1, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_23_Vtbl
+## ICoreWebView2_24
+  add_NotificationReceived<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_NotificationReceived(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_NotificationReceived(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_24_Vtbl
+## ICoreWebView2_25
+  add_SaveAsUIShowing<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_SaveAsUIShowing(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_SaveAsUIShowing(&self, token: i64) -> windows_core::Result<()> {
+  ShowSaveAsUI<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn ShowSaveAsUI<P0>(&self, handler: P0) -> windows_core::Result<()>
+## ICoreWebView2_25_Vtbl
+## ICoreWebView2_26
+  add_SaveFileSecurityCheckStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_SaveFileSecurityCheckStarting( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_26_Vtbl
+## ICoreWebView2_27
+  add_ScreenCaptureStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ScreenCaptureStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ScreenCaptureStarting(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_27_Vtbl
+## ICoreWebView2_28
+  Find(&self) -> windows_core::Result<ICoreWebView2Find> { pub unsafe fn Find(&self) -> windows_core::Result<ICoreWebView2Find> {
+## ICoreWebView2_28_Vtbl
+## ICoreWebView2_3
+  TrySuspend<P0>(&self, handler: P0) -> windows_core::Result<()> pub unsafe fn TrySuspend<P0>(&self, handler: P0) -> windows_core::Result<()>
+  Resume(&self) -> windows_core::Result<()> { pub unsafe fn Resume(&self) -> windows_core::Result<()> {
+  IsSuspended( &self, issuspended: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetVirtualHostNameToFolderMapping<P0, P1>( &self, hostname: P0, folderpath: P1, accesskind: COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  ClearVirtualHostNameToFolderMapping<P0>( &self, hostname: P0, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_3_Vtbl
+## ICoreWebView2_4
+  add_FrameCreated<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_FrameCreated(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_FrameCreated(&self, token: i64) -> windows_core::Result<()> {
+  add_DownloadStarting<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_DownloadStarting(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_DownloadStarting(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_4_Vtbl
+## ICoreWebView2_5
+  add_ClientCertificateRequested<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_ClientCertificateRequested(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_ClientCertificateRequested(&self, token: i64) -> windows_core::Result<()> {
+## ICoreWebView2_5_Vtbl
+## ICoreWebView2_6
+  OpenTaskManagerWindow(&self) -> windows_core::Result<()> { pub unsafe fn OpenTaskManagerWindow(&self) -> windows_core::Result<()> {
+## ICoreWebView2_6_Vtbl
+## ICoreWebView2_7
+  PrintToPdf<P0, P1, P2>( &self, resultfilepath: P0, printsettings: P1, handler: P2, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+## ICoreWebView2_7_Vtbl
+## ICoreWebView2_8
+  add_IsMutedChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_IsMutedChanged(&self, token: i64) -> windows_core::Result<()> { pub unsafe fn remove_IsMutedChanged(&self, token: i64) -> windows_core::Result<()> {
+  IsMuted(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> { pub unsafe fn IsMuted(&self, value: *mut windows_core::BOOL) -> windows_core::Result<()> {
+  SetIsMuted(&self, value: bool) -> windows_core::Result<()> { pub unsafe fn SetIsMuted(&self, value: bool) -> windows_core::Result<()> {
+  add_IsDocumentPlayingAudioChanged<P0>( &self, eventhandler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_IsDocumentPlayingAudioChanged( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsDocumentPlayingAudio( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_8_Vtbl
+## ICoreWebView2_9
+  add_IsDefaultDownloadDialogOpenChanged<P0>( &self, handler: P0, token: *mut i64, ) -> windows_core::Result<()> ) -> windows_core::Result<()>
+  remove_IsDefaultDownloadDialogOpenChanged( &self, token: i64, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  IsDefaultDownloadDialogOpen( &self, value: *mut windows_core::BOOL, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  OpenDefaultDownloadDialog(&self) -> windows_core::Result<()> { pub unsafe fn OpenDefaultDownloadDialog(&self) -> windows_core::Result<()> {
+  CloseDefaultDownloadDialog(&self) -> windows_core::Result<()> { pub unsafe fn CloseDefaultDownloadDialog(&self) -> windows_core::Result<()> {
+  DefaultDownloadDialogCornerAlignment( &self, value: *mut COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDefaultDownloadDialogCornerAlignment( &self, value: COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  DefaultDownloadDialogMargin( &self, value: *mut windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+  SetDefaultDownloadDialogMargin( &self, value: windows::Win32::Foundation::POINT, ) -> windows_core::Result<()> { ) -> windows_core::Result<()> {
+## ICoreWebView2_9_Vtbl

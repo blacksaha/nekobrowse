@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; object-src 'none'; base-uri 'none';">
+<title>Ekstensi</title>
+<link rel="stylesheet" href="neko.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 22px; font-size: 13px; line-height: 1.5; }
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .row .name { font-weight: 600; }
+  .row .meta { color: var(--muted); font-size: 12px; flex: 1; overflow-wrap: anywhere; }
+  .row button {
+    background: var(--bg-3); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px;
+  }
+  .row button.on { border-color: var(--accent); color: var(--accent); }
+  .empty { color: var(--muted); font-size: 13px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ekstensi</h1>
+  <div class="sub">NekoBrowse berbasis WebView2, jadi ekstensi Chrome dari Chrome Web Store tidak bisa dimuat langsung. Yang didukung: user script (.js) sebagai shim kompatibilitas.</div>
+  <div id="list"></div>
+  <div class="note">Impor lewat menu &#8942; &gt; Impor user script (.js). Header <code>@match</code> menentukan di situs mana script berjalan; tanpa <code>@match</code> script berjalan di semua situs.</div>
+</div>
+<script src="extensions.js"></script>
+</body>
+</html>

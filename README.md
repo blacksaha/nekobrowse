@@ -1,0 +1,44 @@
+# NekoBrowse
+
+Peramban ringan untuk Windows, dibangun dengan Rust + WebView2. Ringan di memori,
+tab bisa "tidur" saat tidak dipakai, dan dilengkapi fitur privasi bawaan.
+
+## Fitur
+
+- Tab tidur otomatis (hemat memori) dengan pemulihan mulus
+- Anti-fingerprinting (canvas/GPU/hardware) dengan mode ketat opsional
+- Blokir cookie pihak ketiga
+- Bookmark (HTML/JSON, impor dari profil Chrome/Edge)
+- Ekspor halaman ke PDF dan tangkapan PNG
+- Pengelola kata sandi lokal (DPAPI)
+- Halaman setelan internal, tema, dan pendaftaran browser default
+- Installer Rust dengan UI WebView2 (pasang/hapus, shortcut, entri Aplikasi & fitur)
+
+## Build
+
+```bat
+tools\build.bat build --release
+tools\build.bat test --release
+```
+
+Installer:
+
+```bat
+tools\installer\build.bat build --release
+```
+
+Hasil: `target\release\nekobrowse.exe` dan `target\release\nekobrowse-setup.exe`.
+
+## Struktur
+
+| Path | Isi |
+| --- | --- |
+| `src/` | Inti peramban (Rust): jendela, webview, tab, jembatan UI, privasi |
+| `ui/` | Antarmuka (HTML/CSS/JS) |
+| `tools/installer/` | Pemasang Rust dengan UI WebView2 |
+| `replica/` | Catatan rekayasa ulang dan matriks paritas fitur |
+| `assets/` | Ikon aplikasi |
+
+## Persyaratan
+
+Windows 10/11, WebView2 Runtime, Rust (MSVC toolchain) untuk build.

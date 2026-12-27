@@ -1,0 +1,28 @@
+[package]
+name = "nekobrowse-setup"
+version = "1.0.0"
+edition = "2024"
+description = "Pemasang NekoBrowse: per-user, tanpa admin, UI WebView2"
+license = "MIT"
+
+[dependencies]
+serde_json = "1.0.157"
+webview2-com = "0.39.1"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

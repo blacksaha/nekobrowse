@@ -1,0 +1,73 @@
+/* Shared styling for internal neko:// pages */
+:root {
+  --accent: #d97757;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --bg: #17161a;
+  --bg-2: #1d1c21;
+  --bg-3: #24232a;
+  --border: #32313a;
+  --text: #eceaf3;
+  --muted: #9b98a8;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f5fa;
+    --bg-2: #ffffff;
+    --bg-3: #ececf2;
+    --border: #d9d7e2;
+    --text: #1d1b24;
+    --muted: #6b6878;
+  }
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 22px 40px; }
+h1 { font-size: 20px; font-weight: 650; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+h2 { font-size: 14px; font-weight: 600; margin: 26px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.row { display: flex; align-items: center; gap: 10px; }
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.list { display: flex; flex-direction: column; gap: 2px; }
+.item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 8px;
+  color: inherit;
+}
+.item:hover { background: var(--bg-3); }
+.item .title { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .sub { color: var(--muted); font-size: 12px; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .act { opacity: 0; border: 0; background: transparent; color: var(--muted); border-radius: 6px; padding: 4px 8px; }
+.item:hover .act { opacity: 1; }
+.item .act:hover { background: var(--border); color: var(--text); }
+input[type="text"], input[type="search"], select {
+  background: var(--bg-3); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 8px 10px;
+  font: inherit; outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+.empty { color: var(--muted); padding: 28px 8px; text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* Optional home wallpaper (settings.wallpaper). */
+body.wallpaper { background-size: cover; background-position: center; background-repeat: no-repeat; }
+body.wallpaper::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: rgba(10, 9, 12, 0.45);
+  pointer-events: none;
+}
+body.wallpaper > * { position: relative; }

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; object-src 'none'; base-uri 'none';">
+<title>Pengaturan</title>
+<link rel="stylesheet" href="neko.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 22px; font-size: 13px; }
+  .sec { margin-bottom: 14px; }
+  .sec h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .row:last-child { border-bottom: 0; }
+  .row label.lbl { font-size: 13px; }
+  .row .hint { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .row .ctl { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+  input[type="text"], input[type="url"], input[type="number"], select { min-width: 210px; }
+  input[type="number"] { width: 90px; min-width: 90px; }
+  input[type="color"] { width: 42px; height: 28px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-2); padding: 2px; }
+  .sw { position: relative; width: 38px; height: 22px; display: inline-block; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--border); transition: background .15s; cursor: pointer; }
+  .sw span::before { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--text); opacity: .6; top: 2px; left: 2px; transition: transform .15s, opacity .15s; }
+  .sw input:checked + span { background: var(--accent); border-color: var(--accent); }
+  .sw input:checked + span::before { transform: translateX(16px); background: #fff; opacity: 1; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    font: inherit; font-size: 12px; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-2); color: var(--text);
+  }
+  button:hover { border-color: var(--accent); }
+  button.danger { color: #ff6b6b; border-color: #ff6b6b33; }
+  button.danger:hover { border-color: #ff6b6b; }
+  .about { color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .ok { color: #4ade80; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pengaturan</h1>
+  <div class="sub">Perubahan langsung tersimpan dan berlaku tanpa restart (kecuali DNS).</div>
+
+  <section class="card sec">
+    <h2>Tampilan</h2>
+    <div class="row"><label class="lbl" for="theme">Tema</label>
+      <div class="ctl"><select id="theme" data-key="theme">
+        <option value="system">Ikuti sistem</option>
+        <option value="light">Terang</option>
+        <option value="dark">Gelap</option>
+      </select></div></div>
+    <div class="row"><label class="lbl" for="accent">Warna aksen</label>
+      <div class="ctl"><input id="accent" type="color" data-key="accent"></div></div>
+    <div class="row"><label class="lbl" for="wallpaper">Wallpaper beranda <div class="hint">URL http(s) atau kosongkan</div></label>
+      <div class="ctl"><input id="wallpaper" type="text" data-key="wallpaper" placeholder="https://..."></div></div>
+    <div class="row"><label class="lbl" for="language">Bahasa antarmuka</label>
+      <div class="ctl"><select id="language" data-key="language">
+        <option value="id">Indonesia</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select></div></div>
+    <div class="row"><label class="lbl" for="bookmark_bar">Bar bookmark</label>
+      <div class="ctl"><label class="sw"><input id="bookmark_bar" type="checkbox" data-key="bookmark_bar"><span></span></label></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Pencarian</h2>
+    <div class="row"><label class="lbl" for="search_engine">Mesin pencari</label>
+      <div class="ctl"><select id="search_engine" data-key="search_engine">
+        <option value="https://www.google.com/search?q={q}">Google</option>
+        <option value="https://duckduckgo.com/?q={q}">DuckDuckGo</option>
+        <option value="https://www.bing.com/search?q={q}">Bing</option>
+        <option value="https://search.brave.com/search?q={q}">Brave</option>
+      </select></div></div>
+    <div class="row"><label class="lbl" for="homepage">Halaman beranda</label>
+      <div class="ctl"><input id="homepage" type="text" data-key="homepage"></div></div>
+    <div class="row"><label class="lbl" for="profile_name">Nama profil</label>
+      <div class="ctl"><input id="profile_name" type="text" maxlength="40" data-key="profile_name"></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Performa</h2>
+    <div class="row"><label class="lbl" for="sleep_minutes">Tidurkan tab setelah <div class="hint">menit menganggur; 0 = matikan</div></label>
+      <div class="ctl"><input id="sleep_minutes" type="number" min="0" max="1440" step="1" data-key="sleep_minutes" data-kind="num"></div></div>
+    <div class="row"><label class="lbl" for="restore_session">Pulihkan sesi saat dibuka</label>
+      <div class="ctl"><label class="sw"><input id="restore_session" type="checkbox" data-key="restore_session"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="adblock">Pemblokir iklan</label>
+      <div class="ctl"><label class="sw"><input id="adblock" type="checkbox" data-key="adblock"><span></span></label></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Privasi &amp; keamanan</h2>
+    <div class="row"><label class="lbl" for="block_third_party_cookies">Blokir cookie pihak ketiga <div class="hint">butuh dibuka ulang</div></label>
+      <div class="ctl"><label class="sw"><input id="block_third_party_cookies" type="checkbox" data-key="block_third_party_cookies"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="do_not_track">Kirim Do Not Track</label>
+      <div class="ctl"><label class="sw"><input id="do_not_track" type="checkbox" data-key="do_not_track"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="anti_fingerprint">Anti-fingerprinting <div class="hint">noise canvas per sesi, GPU & perangkat diseragamkan</div></label>
+      <div class="ctl"><label class="sw"><input id="anti_fingerprint" type="checkbox" data-key="anti_fingerprint"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="strict_privacy">Mode ketat <div class="hint">cabut WebGL/WebRTC, zona waktu UTC</div></label>
+      <div class="ctl"><label class="sw"><input id="strict_privacy" type="checkbox" data-key="strict_privacy"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="dns_over_https">DNS over HTTPS <div class="hint">mis. https://dns.google/dns-query; butuh restart</div></label>
+      <div class="ctl"><input id="dns_over_https" type="text" data-key="dns_over_https" placeholder="kosong = DNS sistem"></div></div>
+    <div class="row"><label class="lbl" for="password_manager">Pengelola sandi</label>
+      <div class="ctl"><label class="sw"><input id="password_manager" type="checkbox" data-key="password_manager"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="force_dark">Mode gelap otomatis untuk situs</label>
+      <div class="ctl"><label class="sw"><input id="force_dark" type="checkbox" data-key="force_dark"><span></span></label></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Terjemahan</h2>
+    <div class="row"><label class="lbl" for="auto_translate">Terjemahkan halaman otomatis</label>
+      <div class="ctl"><label class="sw"><input id="auto_translate" type="checkbox" data-key="auto_translate"><span></span></label></div></div>
+    <div class="row"><label class="lbl" for="translate_target">Bahasa target</label>
+      <div class="ctl"><select id="translate_target" data-key="translate_target">
+        <option value="id">Indonesia</option>
+        <option value="en">Inggris</option>
+        <option value="es">Spanyol</option>
+        <option value="ms">Melayu</option>
+        <option value="ja">Jepang</option>
+        <option value="zh-CN">Mandarin</option>
+        <option value="ar">Arab</option>
+      </select></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Sistem</h2>
+    <div class="row"><label class="lbl" for="default_zoom">Zoom default</label>
+      <div class="ctl"><input id="default_zoom" type="number" min="0.25" max="5" step="0.25" data-key="default_zoom" data-kind="num"></div></div>
+    <div class="row"><label class="lbl" for="download_dir">Folder unduhan <div class="hint">kosong = folder bawaan</div></label>
+      <div class="ctl"><input id="download_dir" type="text" data-key="download_dir" placeholder="C:\Users\...\Downloads"></div></div>
+    <div class="row"><label class="lbl" for="ask_download_dir">Tanya lokasi setiap unduhan</label>
+      <div class="ctl"><label class="sw"><input id="ask_download_dir" type="checkbox" data-key="ask_download_dir"><span></span></label></div></div>
+    <div class="row"><label class="lbl">Browser default</label>
+      <div class="ctl"><button data-cmd="defaultapps">Jadikan browser default</button></div></div>
+    <div class="row"><label class="lbl">Pembaruan</label>
+      <div class="ctl"><button data-cmd="updatecheck">Cek pembaruan</button></div></div>
+    <div class="row"><label class="lbl">Halaman NekoBrowse</label>
+      <div class="ctl btns">
+        <button data-cmd="open:neko://memory">Memori</button>
+        <button data-cmd="open:neko://extensions">Ekstensi</button>
+      </div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Hapus data</h2>
+    <div class="row"><label class="lbl">Data situs <div class="hint">cookie, cache, storage, service worker</div></label>
+      <div class="ctl btns"><button class="danger" data-clear="cookies,cache">Hapus cookie &amp; cache</button></div></div>
+    <div class="row"><label class="lbl">Riwayat penjelajahan</label>
+      <div class="ctl btns"><button class="danger" data-clear="history">Hapus riwayat</button></div></div>
+    <div class="row"><label class="lbl">Daftar unduhan</label>
+      <div class="ctl btns"><button class="danger" data-clear="downloads">Hapus daftar</button></div></div>
+    <div class="row"><label class="lbl">Sandi tersimpan</label>
+      <div class="ctl btns"><button class="danger" data-clear="passwords">Hapus sandi</button></div></div>
+    <div class="row"><label class="lbl">Bookmark</label>
+      <div class="ctl btns"><button class="danger" data-clear="bookmarks">Hapus bookmark</button></div></div>
+  </section>
+
+  <section class="card sec">
+    <h2>Tentang</h2>
+    <div class="about">
+      NekoBrowse <span id="ver">-</span> &middot; mesin WebView2 (Chromium)<br>
+      <span id="engine"></span><br>
+      Data aplikasi tersimpan lokal di folder profil pengguna.
+    </div>
+  </section>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

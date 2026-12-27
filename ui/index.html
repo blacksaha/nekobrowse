@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: https: http:;">
+<title>NekoBrowse</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="chrome">
+  <div id="tabstrip">
+    <div id="tabs" role="tablist"></div>
+    <button id="newtab" class="icon-btn" title="Tab baru (Ctrl+T)" aria-label="Tab baru">
+      <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>
+    </button>
+    <div id="strip-fill" data-drag="1"></div>
+    <div id="wincontrols">
+      <button class="win-btn" data-win="minimize" title="Minimize" aria-label="Minimize">
+        <svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg>
+      </button>
+      <button class="win-btn" data-win="maximize" id="btn-max" title="Maximize" aria-label="Maximize">
+        <svg viewBox="0 0 10 10"><rect x="0.7" y="0.7" width="8.6" height="8.6"/></svg>
+      </button>
+      <button class="win-btn close" data-win="close" title="Tutup" aria-label="Tutup">
+        <svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toolbar">
+    <button id="btn-back" class="icon-btn" title="Kembali (Alt+←)" disabled>
+      <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
+    <button id="btn-forward" class="icon-btn" title="Maju (Alt+→)" disabled>
+      <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+    <button id="btn-reload" class="icon-btn" title="Muat ulang (Ctrl+R)">
+      <svg viewBox="0 0 16 16" class="i-reload"><path d="M13 8a5 5 0 1 1-1.7-3.8"/><path d="M13.4 1.6v3.2h-3.2"/></svg>
+      <svg viewBox="0 0 16 16" class="i-stop" hidden><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+    <button id="btn-home" class="icon-btn" title="Beranda">
+      <svg viewBox="0 0 16 16"><path d="M2.5 7L8 2l5.5 5"/><path d="M4 7v6.5h8V7"/></svg>
+    </button>
+
+    <div id="omnibox-wrap">
+      <div id="omnibox">
+        <span id="omni-icon" title="Informasi situs">
+          <svg viewBox="0 0 16 16" class="i-search"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <svg viewBox="0 0 16 16" class="i-lock" hidden><rect x="3.5" y="7" width="9" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+          <svg viewBox="0 0 16 16" class="i-insecure" hidden><path d="M8 2l6 11H2z"/><path d="M8 6.5v3M8 11.4v.1"/></svg>
+        </span>
+        <input id="urlbar" type="text" spellcheck="false" autocomplete="off"
+               placeholder="Cari atau masukkan alamat" aria-label="Alamat">
+        <span id="omni-zoom" hidden></span>
+        <button id="btn-star" class="icon-btn small" title="Bookmark halaman ini">
+          <svg viewBox="0 0 16 16"><path d="M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 6.5l4-.6z"/></svg>
+        </button>
+      </div>
+      <div id="progress" hidden></div>
+    </div>
+
+    <button id="btn-shield" class="icon-btn" title="Iklan diblokir" disabled>
+      <svg viewBox="0 0 16 16"><path d="M8 1.8l5 2v4.4c0 3-2.1 5.2-5 6-2.9-.8-5-3-5-6V3.8z"/></svg>
+      <span id="shield-n" class="badge" hidden></span>
+    </button>
+    <button id="btn-extensions" class="icon-btn" title="Ekstensi">
+      <svg viewBox="0 0 16 16"><path d="M6.5 2.5h3v2a1.5 1.5 0 1 0 3 0v-2h1v4h-2a1.5 1.5 0 1 0 0 3h2v4h-4v-2a1.5 1.5 0 1 0-3 0v2h-4v-4h2a1.5 1.5 0 1 0 0-3h-2v-4h2z"/></svg>
+    </button>
+    <button id="btn-downloads" class="icon-btn" title="Unduhan">
+      <svg viewBox="0 0 16 16"><path d="M8 2v8"/><path d="M4.5 7L8 10.5 11.5 7"/><path d="M2.5 13.5h11"/></svg>
+      <span id="dl-badge" class="badge" hidden></span>
+    </button>
+    <button id="btn-menu" class="icon-btn" title="Menu">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="8" cy="13" r="1.1"/></svg>
+    </button>
+  </div>
+
+  <div id="bookmark-bar" hidden></div>
+  <input type="file" id="bm-file" accept=".html,.htm,.json,text/html,application/json" hidden>
+  <input type="file" id="pw-file" accept=".csv,text/csv" hidden>
+<input type="file" id="us-file" accept=".js,text/javascript" hidden>
+  <div id="findbar" hidden>
+    <input id="find-input" type="text" placeholder="Cari di halaman" spellcheck="false">
+    <span id="find-count"></span>
+    <button id="find-prev" class="icon-btn small" title="Sebelumnya (Shift+Enter)"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button>
+    <button id="find-next" class="icon-btn small" title="Berikutnya (Enter)"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+    <button id="find-close" class="icon-btn small" title="Tutup (Esc)"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+</div>
+
+<div id="overlay" hidden>
+  <div id="overlay-backdrop"></div>
+
+  <div id="suggest-panel" class="panel" hidden></div>
+
+  <div id="menu-panel" class="panel menu" hidden>
+    <button class="menu-item profile-item" data-cmd="settings">
+      <span class="avatar">N</span>
+      <span class="profile-text"><span class="mi-label">Profil lokal</span><span class="profile-sub">Tidak masuk ke akun</span></span>
+    </button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-cmd="newtab"><span class="mi-label" data-i18n="newTab">Tab baru</span><kbd>Ctrl+T</kbd></button>
+    <button class="menu-item" data-cmd="newprivate"><span class="mi-label" data-i18n="newPrivate">Tab privat</span><kbd>Ctrl+Shift+N</kbd></button>
+<button class="menu-item" data-cmd="privatewindow"><span class="mi-label">Jendela privat baru</span></button>
+    <button class="menu-item" data-cmd="reopen"><span class="mi-label" data-i18n="reopen">Buka tab yang ditutup</span><kbd>Ctrl+Shift+T</kbd></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-cmd="updatecheck"><span class="mi-label" data-i18n="updateCheck">Cek pembaruan</span></button>
+    <button class="menu-item" data-cmd="forcedark"><span class="mi-label" data-i18n="forceDark">Mode gelap otomatis</span></button>
+    <button class="menu-item" data-cmd="bmimport"><span class="mi-label" data-i18n="importBm">Impor bookmark (HTML/JSON)</span></button>
+    <button class="menu-item" data-cmd="bmchrome"><span class="mi-label" data-i18n="importChrome">Impor bookmark dari Chrome</span></button>
+    <button class="menu-item" data-cmd="bmexport"><span class="mi-label" data-i18n="exportBm">Ekspor bookmark (HTML)</span></button>
+    <button class="menu-item" data-cmd="bookmarkbar"><span class="mi-label" data-i18n="bookmarkBar">Bar bookmark</span></button>
+    <button class="menu-item" data-cmd="bookmarks"><span class="mi-label" data-i18n="bookmarks">Bookmark</span></button>
+    <button class="menu-item" data-cmd="history"><span class="mi-label" data-i18n="history">Riwayat</span></button>
+    <button class="menu-item" data-cmd="passwords"><span class="mi-label">Impor sandi (CSV)</span></button>
+    <button class="menu-item" data-cmd="downloads"><span class="mi-label" data-i18n="downloads">Unduhan</span></button>
+    <button class="menu-item" data-cmd="extensions"><span class="mi-label" data-i18n="extensions">Ekstensi</span></button>
+<button class="menu-item" data-cmd="userscript"><span class="mi-label">Impor user script (.js)</span></button>
+    <div class="menu-sep"></div>
+    <div class="menu-zoom">
+      <span data-i18n="zoom">Zoom</span>
+      <button id="zoom-out" class="icon-btn small">−</button>
+      <span id="zoom-value">100%</span>
+      <button id="zoom-in" class="icon-btn small">+</button>
+    </div>
+    <button class="menu-item" data-cmd="translate"><span class="mi-label">Terjemahkan halaman</span></button>
+<button class="menu-item" data-cmd="find"><span class="mi-label" data-i18n="find">Cari di halaman</span><kbd>Ctrl+F</kbd></button>
+    <button class="menu-item" data-cmd="print"><span class="mi-label">Cetak</span><kbd>Ctrl+P</kbd></button>
+    <button class="menu-item" data-cmd="pdf"><span class="mi-label">Simpan sebagai PDF</span></button>
+    <button class="menu-item" data-cmd="shot"><span class="mi-label">Tangkap halaman (PNG)</span></button>
+    <button class="menu-item" data-cmd="taskmanager"><span class="mi-label">Task manager</span></button>
+    <button class="menu-item" data-cmd="sleepothers"><span class="mi-label">Tidurkan tab lain</span></button>
+    <button class="menu-item" data-cmd="devtools"><span class="mi-label" data-i18n="devtools">Alat pengembang</span><kbd>F12</kbd></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-cmd="defaultapps"><span class="mi-label">Jadikan browser default</span></button>
+    <button class="menu-item" data-cmd="settings"><span class="mi-label" data-i18n="settings">Pengaturan</span></button>
+    <button class="menu-item" data-cmd="about"><span class="mi-label" data-i18n="about">Tentang NekoBrowse</span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-cmd="quit"><span class="mi-label" data-i18n="quit">Keluar</span><kbd>Alt+F4</kbd></button>
+  </div>
+
+  <div id="downloads-panel" class="panel downloads" hidden>
+    <div class="panel-head">
+      <strong data-i18n="downloads">Unduhan</strong>
+      <button class="link-btn" id="dl-open-page" data-i18n="openAll">Lihat semua</button>
+    </div>
+    <div id="dl-list"></div>
+  </div>
+
+  <div id="savepw-panel" class="panel savepw" hidden>
+    <div class="panel-head"><strong data-i18n="savePassword">Simpan sandi?</strong></div>
+    <p id="savepw-text"></p>
+    <div class="row-end">
+      <button class="btn ghost" id="savepw-no" data-i18n="notNow">Nanti</button>
+      <button class="btn" id="savepw-yes" data-i18n="save">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div id="welcome" hidden>
+  <div class="welcome-card">
+    <div class="welcome-logo">Neko<span>Browse</span></div>
+    <p class="welcome-sub" data-i18n="welcomeSub">Selamat datang! Pilih bahasa, lalu mulai menjelajah.</p>
+    <div class="welcome-langs" id="welcome-langs">
+      <button class="lang-btn" data-lang="id">Bahasa Indonesia</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+    </div>
+    <button class="btn welcome-start" id="welcome-start" data-i18n="start">Mulai</button>
+    <p class="welcome-note" data-i18n="privacyNote">Tanpa akun. Data tetap di perangkat Anda.</p>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
