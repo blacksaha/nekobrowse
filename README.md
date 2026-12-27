@@ -3,6 +3,15 @@
 Peramban ringan untuk Windows, dibangun dengan Rust + WebView2. Ringan di memori,
 tab bisa "tidur" saat tidak dipakai, dan dilengkapi fitur privasi bawaan.
 
+## Unduh dan pasang
+
+Unduh installer terbaru dari halaman rilis:
+**https://github.com/blacksaha/nekobrowse/releases/latest**
+
+Jalankan `NekoBrowse-Setup-1.0.0-x64.exe`. Pemasangan per pengguna (tanpa admin) ke
+`%LOCALAPPDATA%\Programs\NekoBrowse`, lengkap dengan shortcut dan entri
+"Aplikasi & fitur". Butuh WebView2 Runtime (sudah tersedia di Windows 10/11 modern).
+
 ## Fitur
 
 - Tab tidur otomatis (hemat memori) dengan pemulihan mulus
