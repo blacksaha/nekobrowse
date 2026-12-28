@@ -1546,6 +1546,7 @@ impl App {
         let _ = v.set_visible(false);
         if v.suspend().is_ok() {
             self.update_tab(id, |t| t.suspended = true);
+            crate::win::trim_working_set();
         } else {
             let closed = {
                 let mut tabs = self.tabs.borrow_mut();
@@ -1771,6 +1772,27 @@ impl App {
     pub fn minimize(&self) {
         unsafe {
             let _ = ShowWindow(self.hwnd, SW_MINIMIZE);
+        }
+    }
+
+    /// Keep the window above others, or stop doing so. Ported from ZIVAR.
+    pub fn toggle_topmost(&self) {
+        use windows::Win32::UI::WindowsAndMessaging::{
+            GetWindowLongW, GWL_EXSTYLE, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE,
+            SWP_NOSIZE, WS_EX_TOPMOST,
+        };
+        let ex = unsafe { GetWindowLongW(self.hwnd, GWL_EXSTYLE) } as u32;
+        let on = ex & WS_EX_TOPMOST.0 == 0;
+        unsafe {
+            let _ = SetWindowPos(
+                self.hwnd,
+                Some(if on { HWND_TOPMOST } else { HWND_NOTOPMOST }),
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+            );
         }
     }
 

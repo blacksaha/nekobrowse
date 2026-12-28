@@ -402,6 +402,7 @@
         case "newprivate": post({ type: "tab:new", private: true }); break;
         case "privatewindow": post({ type: "privatewindow" }); break;
         case "reopen": post({ type: "tab:reopen" }); break;
+        case "topmost": post({ type: "win:topmost" }); break;
         case "forcedark":
           S.settings.force_dark = !S.settings.force_dark;
           post({ type: "settings:set", key: "force_dark", value: S.settings.force_dark });

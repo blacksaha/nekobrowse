@@ -285,10 +285,27 @@ impl WebViewHost {
         Ok(())
     }
 
+    /// Set how eagerly WebView2 releases caches. `low` shrinks memory for
+    /// background work; `false` restores normal behavior for active pages.
+    pub fn set_memory_level(&self, low: bool) {
+        let Ok(v) = self.core.cast::<ICoreWebView2_19>() else {
+            return;
+        };
+        let level = if low {
+            COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW
+        } else {
+            COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL
+        };
+        unsafe {
+            let _ = v.SetMemoryUsageTargetLevel(level);
+        }
+    }
+
     /// Put the page to sleep so WebView2 can release the renderer's memory.
     /// The webview must be hidden first or this fails with ERROR_INVALID_STATE.
     pub fn suspend(&self) -> Result<()> {
         let v: ICoreWebView2_3 = self.core.cast()?;
+        self.set_memory_level(true);
         let handler = TrySuspendCompletedHandler::create(Box::new(|_hr, _ok| Ok(())));
         unsafe { v.TrySuspend(&handler) }
     }
@@ -296,7 +313,9 @@ impl WebViewHost {
     /// Wake a suspended webview. Showing it again also resumes it automatically.
     pub fn resume(&self) -> Result<()> {
         let v: ICoreWebView2_3 = self.core.cast()?;
-        unsafe { v.Resume() }
+        let r = unsafe { v.Resume() };
+        self.set_memory_level(false);
+        r
     }
 
     pub fn is_suspended(&self) -> bool {

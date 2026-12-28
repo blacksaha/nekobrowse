@@ -123,6 +123,23 @@ pub fn quit() {
     unsafe { PostQuitMessage(0) }
 }
 
+/// Ask Windows to page out what this process no longer touches. Called after
+/// tabs go to sleep, when their renderer memory has just been released.
+pub fn trim_working_set() {
+    use windows::Win32::System::Memory::{
+        SetProcessWorkingSetSizeEx, SETPROCESSWORKINGSETSIZEEX_FLAGS,
+    };
+    use windows::Win32::System::Threading::GetCurrentProcess;
+    unsafe {
+        let _ = SetProcessWorkingSetSizeEx(
+            GetCurrentProcess(),
+            usize::MAX,
+            usize::MAX,
+            SETPROCESSWORKINGSETSIZEEX_FLAGS(0),
+        );
+    }
+}
+
 unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     if let Some(result) = crate::app::handle_message(hwnd, msg, wparam, lparam) {
         return result;
