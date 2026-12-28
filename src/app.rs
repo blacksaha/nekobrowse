@@ -67,6 +67,10 @@ pub struct Tab {
     pub muted: bool,
     pub audible: bool,
     pub error: bool,
+    pub error_url: Option<String>,
+    /// One-shot: the next failed navigation is the address behind the error
+    /// page, so Back should skip it and keep going.
+    pub skip_failed_back: bool,
     pub suspended: bool,
     pub last_used: Cell<u64>,
     pub view: Option<WebViewHost>,
@@ -141,10 +145,15 @@ pub struct App {
     pub seed: Cell<crate::privacy::SessionSeed>,
     pub deferred: RefCell<Vec<Box<dyn FnOnce(&App)>>>,
     pub pending_password: RefCell<Option<(String, String, String)>>,
+    /// Diagnostics results from worker threads, drained by the window procedure.
+    pub diag_results: std::sync::Arc<std::sync::Mutex<Vec<(String, serde_json::Value)>>>,
     /// This process is a separate private window: it never reads or writes the
     /// shared session/window state, and starts with one InPrivate tab.
     pub private_window: Cell<bool>,
 }
+
+/// WM_APP + 1: a worker thread has a diagnostics result ready.
+pub const WM_APP_DIAG: u32 = 0x8000 + 1;
 
 impl App {
     pub fn run() -> Result<()> {
@@ -253,6 +262,7 @@ impl App {
             seed: Cell::new(crate::privacy::SessionSeed::new()),
             deferred: RefCell::new(Vec::new()),
             pending_password: RefCell::new(None),
+            diag_results: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
             private_window: Cell::new(private_mode),
         });
         APP.with(|slot| *slot.borrow_mut() = Some(app.clone()));
@@ -439,6 +449,8 @@ impl App {
             muted: false,
             audible: false,
             error: false,
+            error_url: None,
+            skip_failed_back: false,
             suspended: false,
             last_used: Cell::new(util::now_ms()),
             view: Some(view.clone()),
@@ -548,6 +560,8 @@ impl App {
             muted: t.muted,
             audible: t.audible,
             error: t.error,
+            error_url: t.error_url.clone(),
+            skip_failed_back: t.skip_failed_back,
             suspended: t.suspended,
             last_used: Cell::new(t.last_used.get()),
             view: t.view.clone(),
@@ -727,11 +741,18 @@ impl App {
         let handler = NavigationCompletedEventHandler::create(Box::new(move |_, args| {
             if let Some(app) = app() {
                 let mut ok = BOOL(0);
+                let mut code = 0i32;
                 let ok = args
                     .as_ref()
                     .map(|a| unsafe { a.IsSuccess(&mut ok) }.is_ok() && ok.as_bool())
                     .unwrap_or(false);
-                app.on_navigation_completed(&h_id, ok);
+                if let Some(a) = args.as_ref() {
+                    let mut status = COREWEBVIEW2_WEB_ERROR_STATUS::default();
+                    if unsafe { a.WebErrorStatus(&mut status) }.is_ok() {
+                        code = status.0;
+                    }
+                }
+                app.on_navigation_completed(&h_id, ok, code);
             }
             Ok(())
         }));
@@ -969,7 +990,7 @@ impl App {
         Ok(())
     }
 
-    fn on_navigation_completed(&self, tab_id: &str, ok: bool) {
+    fn on_navigation_completed(&self, tab_id: &str, ok: bool, code: i32) {
         let (url, title) = {
             let Some(tab) = self.tab_by_id(tab_id) else { return };
             let url = tab.view.as_ref().map(|v| v.url()).unwrap_or_default();
@@ -977,13 +998,26 @@ impl App {
             (url, title)
         };
         let private = self.tab_by_id(tab_id).map(|t| t.private).unwrap_or(false);
+        let internal = url.starts_with(crate::bridge::INTERNAL_ORIGIN);
+        let error_page = internal && url.contains("/error.html");
+        let external_failure = !ok && !internal && (url.starts_with("http://") || url.starts_with("https://"));
         self.update_tab(tab_id, |t| {
             t.loading = false;
-            t.error = !ok;
-            if !url.is_empty() {
+            t.error = !ok || error_page;
+            if ok && !error_page {
+                t.error_url = None;
+                t.skip_failed_back = false;
+            }
+            if error_page {
+                // Keep the omnibox on the address that failed, not the page
+                // that explains it.
+                if let Some(failed) = t.error_url.clone() {
+                    t.url = failed;
+                }
+            } else if !url.is_empty() {
                 t.url = url.clone();
             }
-            if !title.is_empty() {
+            if !title.is_empty() && !error_page {
                 t.title = title.clone();
             }
             if let Some(v) = &t.view {
@@ -991,7 +1025,39 @@ impl App {
                 t.can_forward = v.can_go_forward();
             }
         });
-        if ok && !private {
+        if external_failure {
+            // Back from the error page: skip the failed address instead of
+            // showing the error page for it all over again.
+            let skip = self.tab_by_id(tab_id).map(|t| t.skip_failed_back).unwrap_or(false);
+            if skip {
+                self.update_tab(tab_id, |t| {
+                    t.skip_failed_back = false;
+                    t.error_url = None;
+                });
+                if let Some(tab) = self.tab_by_id(tab_id) {
+                    if let Some(v) = &tab.view {
+                        let _ = v.back();
+                    }
+                }
+                return;
+            }
+            // Replace the engine's built-in error page with our own: it keeps
+            // the failed address, explains it in plain language and can run
+            // real network diagnostics on demand.
+            self.update_tab(tab_id, |t| t.error_url = Some(url.clone()));
+            let target = format!(
+                "{}/error.html?u={}&c={code}",
+                crate::bridge::INTERNAL_ORIGIN,
+                util::url_encode(&url)
+            );
+            if let Some(tab) = self.tab_by_id(tab_id) {
+                if let Some(v) = &tab.view {
+                    let _ = v.navigate(&target);
+                }
+            }
+            return;
+        }
+        if ok && !private && !internal {
             let mut store = self.store.borrow_mut();
             store.add_history(&url, &title);
             let _ = store.save_history();
@@ -1731,6 +1797,20 @@ impl App {
                     }
                 }
                 self.layout();
+                Some(LRESULT(0))
+            }
+            WM_APP_DIAG => {
+                let results: Vec<(String, serde_json::Value)> = {
+                    let mut guard = self.diag_results.lock().unwrap();
+                    std::mem::take(&mut *guard)
+                };
+                for (tab_id, payload) in results {
+                    if let Some(tab) = self.tab_by_id(&tab_id) {
+                        if let Some(v) = &tab.view {
+                            let _ = v.post_json(&payload.to_string());
+                        }
+                    }
+                }
                 Some(LRESULT(0))
             }
             WM_TIMER => {

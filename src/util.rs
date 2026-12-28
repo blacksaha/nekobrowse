@@ -60,6 +60,40 @@ pub fn contains_ci(haystack: &str, needle: &str) -> bool {
     haystack.to_lowercase().contains(&needle.to_lowercase())
 }
 
+/// How well a history/bookmark entry matches what was typed. Higher wins:
+/// a host that starts with the text beats a URL prefix, which beats a title
+/// prefix, which beats a mere substring.
+pub fn match_score(url: &str, title: &str, text: &str) -> i32 {
+    let t = text.trim().to_lowercase();
+    if t.is_empty() {
+        return 0;
+    }
+    let u = url.to_lowercase();
+    let ti = title.to_lowercase();
+    let host = u
+        .split_once("://")
+        .map(|(_, rest)| rest)
+        .unwrap_or(&u)
+        .trim_start_matches("www.")
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or("")
+        .to_string();
+    if host.starts_with(&t) {
+        100
+    } else if u.starts_with(&t) {
+        80
+    } else if ti.starts_with(&t) {
+        60
+    } else if u.contains(&t) {
+        40
+    } else if ti.contains(&t) {
+        20
+    } else {
+        0
+    }
+}
+
 /// Normalize what the user typed into a navigable URL.
 pub fn normalize_url(input: &str, search_template: &str) -> String {
     let t = input.trim();
@@ -426,6 +460,18 @@ pub fn file_slug(title: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn match_score_prefers_host_prefix() {
+        assert_eq!(match_score("https://github.com/a/b", "Repo", "git"), 100);
+        assert_eq!(match_score("https://www.google.com/", "Google", "goo"), 100);
+        assert!(match_score("https://news.ycombinator.com/", "Hacker News", "hacker") >= 60);
+        assert!(match_score("https://a.com/x", "Some title", "some") >= 20);
+        assert_eq!(match_score("https://a.com/x", "T", "zzz"), 0);
+        assert_eq!(match_score("https://a.com/x", "T", "  "), 0);
+        // A host prefix beats a title prefix.
+        assert!(match_score("https://rust-lang.org/", "Rust", "rust") > match_score("https://x.com/", "Rust docs", "rust"));
+    }
+
     #[test]
     fn file_slug_makes_safe_names() {
         assert_eq!(file_slug("Hello, World!"), "Hello-World");

@@ -255,6 +255,13 @@ fn dispatch_ui(app: &App, v: &Value) {
         "nav:go" => app.navigate(v["url"].as_str().unwrap_or("")),
         "nav:back" => {
             if let Some(tab) = app.active_tab() {
+                // Coming back from the error page should skip the address that
+                // just failed instead of landing on it and failing again.
+                let from_error = tab.error_url.is_some();
+                if from_error {
+                    let id = tab.id.clone();
+                    app.update_tab(&id, |t| t.skip_failed_back = true);
+                }
                 if let Some(view) = &tab.view {
                     let _ = view.back();
                 }
@@ -594,6 +601,34 @@ fn clear_site_data(app: &App, what: &str) {
 fn dispatch_internal(app: &App, tab_id: &str, v: &Value) {
     let ty = v["type"].as_str().unwrap_or("");
     match ty {
+        "net:diagnose" => {
+            let url = v["url"].as_str().unwrap_or("").to_string();
+            let results = app.diag_results.clone();
+            let hwnd_addr = app.hwnd.0 as usize;
+            let tab = tab_id.to_string();
+            std::thread::spawn(move || {
+                let payload = crate::diag::run(&url);
+                if let Ok(mut guard) = results.lock() {
+                    guard.push((tab, payload));
+                }
+                let hwnd = windows::Win32::Foundation::HWND(hwnd_addr as *mut std::ffi::c_void);
+                unsafe {
+                    let _ = windows::Win32::UI::WindowsAndMessaging::PostMessageW(
+                        Some(hwnd),
+                        crate::app::WM_APP_DIAG,
+                        windows::Win32::Foundation::WPARAM(0),
+                        windows::Win32::Foundation::LPARAM(0),
+                    );
+                }
+            });
+        }
+
+        "error:retry" => {
+            if let Some(url) = app.tab_by_id(tab_id).and_then(|t| t.error_url) {
+                app.navigate_tab(tab_id, &url);
+            }
+        }
+
         "page:init" => send_page_data(app, tab_id),
         "nav:go" => app.navigate_tab(tab_id, v["url"].as_str().unwrap_or("")),
         "bookmark:add" => {
@@ -832,14 +867,28 @@ fn suggestions(app: &App, text: &str) -> Vec<Value> {
     }
     let mut items: Vec<Value> = Vec::new();
     let s = app.store.borrow();
-    for h in s.history.iter().filter(|h| {
-        util::contains_ci(&h.url, text) || util::contains_ci(&h.title, text)
-    }).take(6) {
+    let mut hist: Vec<(i32, u32, &store::HistoryEntry)> = s
+        .history
+        .iter()
+        .filter_map(|h| {
+            let score = util::match_score(&h.url, &h.title, text);
+            (score > 0).then_some((score, h.visits, h))
+        })
+        .collect();
+    hist.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.cmp(&a.1)));
+    for (_, _, h) in hist.into_iter().take(6) {
         items.push(json!({"title": h.title, "url": h.url, "kind": "history"}));
     }
-    for b in s.bookmarks.iter().filter(|b| {
-        util::contains_ci(&b.url, text) || util::contains_ci(&b.title, text)
-    }).take(4) {
+    let mut marks: Vec<(i32, &store::Bookmark)> = s
+        .bookmarks
+        .iter()
+        .filter_map(|b| {
+            let score = util::match_score(&b.url, &b.title, text);
+            (score > 0).then_some((score, b))
+        })
+        .collect();
+    marks.sort_by(|a, b| b.0.cmp(&a.0));
+    for (_, b) in marks.into_iter().take(4) {
         items.push(json!({"title": b.title, "url": b.url, "kind": "bookmark"}));
     }
     // Dedupe by URL.

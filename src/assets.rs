@@ -12,6 +12,8 @@ const FILES: &[(&str, &str)] = &[
     ("internal/neko.css", include_str!("../ui/internal/neko.css")),
     ("internal/home.html", include_str!("../ui/internal/home.html")),
     ("internal/404.html", include_str!("../ui/internal/404.html")),
+    ("internal/error.html", include_str!("../ui/internal/error.html")),
+    ("internal/error.js", include_str!("../ui/internal/error.js")),
     ("internal/home.js", include_str!("../ui/internal/home.js")),
     ("internal/err404.js", include_str!("../ui/internal/err404.js")),
     ("internal/memory.html", include_str!("../ui/internal/memory.html")),

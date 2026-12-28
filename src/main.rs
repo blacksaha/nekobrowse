@@ -6,6 +6,7 @@ mod assets;
 mod bookmarks_io;
 mod bridge;
 mod crypto;
+mod diag;
 mod privacy;
 mod register;
 mod store;

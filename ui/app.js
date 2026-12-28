@@ -19,6 +19,7 @@
     editing: false,
     suggestions: [],
     selIndex: -1,
+    giveUp: false,
     menuOpen: false,
     suggestOpen: false,
     downloadsOpen: false,
@@ -275,6 +276,7 @@
 
   urlbar.addEventListener("focus", () => {
     S.editing = true;
+    S.giveUp = false;
     urlbar.select();
   });
   urlbar.addEventListener("blur", () => {
@@ -298,6 +300,8 @@
     suggestTimer = setTimeout(() => post({ type: "omnibox:input", text }), 90);
   });
   urlbar.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace") S.giveUp = true;
+    else if (e.key.length === 1 || e.key === "Delete") S.giveUp = false;
     if (e.key === "ArrowDown" && S.suggestions.length) {
       e.preventDefault();
       S.selIndex = Math.min(S.selIndex + 1, S.suggestions.length - 1);
@@ -325,6 +329,22 @@
       urlbar.blur();
     }
   });
+
+  // Complete the typed prefix in place from the best suggestion (Gunwale's
+  // "address bar that completes addresses"): the typed part stays plain, the
+  // completed rest is selected, so typing replaces it and Backspace gives up.
+  function inlineComplete(text) {
+    if (!text || S.giveUp || document.activeElement !== urlbar) return;
+    if (urlbar.selectionStart !== urlbar.value.length) return;
+    const top = S.suggestions[0];
+    if (!top || top.kind === "search" || !top.url) return;
+    const candidate = top.url.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+    const lower = candidate.toLowerCase();
+    const t = text.trim().toLowerCase();
+    if (!t || !lower.startsWith(t) || candidate.length <= text.trim().length) return;
+    urlbar.value = candidate;
+    urlbar.setSelectionRange(text.trim().length, candidate.length);
+  }
 
   function renderSuggestions(text) {
     const panel = $("#suggest-panel");
@@ -582,7 +602,10 @@
         S.suggestions = msg.items || [];
         S.selIndex = -1;
         S.suggestOpen = S.suggestions.length > 0 && document.activeElement === urlbar;
-        if (S.suggestOpen) renderSuggestions();
+        if (S.suggestOpen) {
+          renderSuggestions();
+          inlineComplete(text);
+        }
         syncOverlay();
         break;
       }

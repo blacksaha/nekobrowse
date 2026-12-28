@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman tidak bisa dimuat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none';">
+<link rel="stylesheet" href="neko.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 32px 16px; }
+  .wrap { width: min(620px, 100%); }
+  .face { font-size: 46px; line-height: 1; margin-bottom: 10px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .addr { font: 13px/1.5 ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-all; background: rgba(127,127,127,.10); border-radius: 8px; padding: 8px 10px; }
+  p.why { color: var(--muted); margin: 10px 0 14px; }
+  ul.tips { margin: 0 0 18px; padding-left: 20px; color: var(--muted); line-height: 1.7; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn { padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border, rgba(127,127,127,.3)); background: transparent; color: inherit; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn:hover { filter: brightness(1.08); }
+  .diag { border: 1px solid var(--border, rgba(127,127,127,.25)); border-radius: 10px; overflow: hidden; }
+  .diag h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--border, rgba(127,127,127,.25)); font-weight: 600; }
+  .row { display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; font-size: 14px; border-bottom: 1px solid var(--border, rgba(127,127,127,.15)); }
+  .row:last-child { border-bottom: 0; }
+  .row .k { width: 96px; color: var(--muted); flex: none; }
+  .row .v { flex: 1; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.ok { background: rgba(46,160,67,.16); color: #2ea043; }
+  .pill.bad { background: rgba(218,54,51,.16); color: #da3633; }
+  .pill.wait { background: rgba(127,127,127,.16); color: var(--muted); }
+  .code { margin-top: 14px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="face">(=•ﻌ•=)</div>
+  <h1>Halaman ini tidak bisa dimuat</h1>
+  <div class="addr" id="addr"></div>
+  <p class="why" id="why">Alamatnya tidak merespons.</p>
+  <ul class="tips">
+    <li>Periksa ejaan alamatnya, lalu coba lagi.</li>
+    <li>Pastikan perangkat terhubung ke internet.</li>
+    <li>Kalau situsnya memang sedang mati, tunggu sebentar lalu muat ulang.</li>
+  </ul>
+  <div class="actions">
+    <button class="btn primary" id="retry">Coba lagi</button>
+    <button class="btn" id="home">Ke beranda</button>
+  </div>
+  <div class="diag">
+    <h2>Diagnostik jaringan</h2>
+    <div class="row"><span class="k">Internet</span><span class="v" id="net"><span class="pill wait">memeriksa…</span></span></div>
+    <div class="row"><span class="k">DNS</span><span class="v" id="dns"><span class="pill wait">memeriksa…</span></span></div>
+    <div class="row"><span class="k">Koneksi</span><span class="v" id="tcp"><span class="pill wait">memeriksa…</span></span></div>
+    <div class="row"><span class="k">Latensi</span><span class="v" id="lat"><span class="pill wait">memeriksa…</span></span></div>
+  </div>
+  <div class="code" id="code"></div>
+</div>
+<script src="error.js"></script>
+</body>
+</html>
