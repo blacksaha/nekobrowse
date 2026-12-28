@@ -24,7 +24,8 @@ use webview2_com::{
     AcceleratorKeyPressedEventHandler, ContainsFullScreenElementChangedEventHandler,
     ContextMenuRequestedEventHandler,
     DocumentTitleChangedEventHandler, DownloadStartingEventHandler,
-    FaviconChangedEventHandler, HistoryChangedEventHandler, NavigationCompletedEventHandler,
+    FaviconChangedEventHandler, HistoryChangedEventHandler, IsDocumentPlayingAudioChangedEventHandler,
+    NavigationCompletedEventHandler,
     NewWindowRequestedEventHandler, PermissionRequestedEventHandler, ProcessFailedEventHandler,
     SourceChangedEventHandler, StateChangedEventHandler, WebMessageReceivedEventHandler,
     WebResourceRequestedEventHandler, WindowCloseRequestedEventHandler,
@@ -387,6 +388,11 @@ impl App {
                 let _ = view.set_bounds(content);
                 let visible = !overlay && Some(&tab.id) == active.as_ref();
                 let _ = view.set_visible(visible);
+                if !tab.suspended {
+                    // Hidden tabs keep their page but drop to the engine's low
+                    // memory target; the active tab gets the normal budget back.
+                    let _ = view.set_memory_level(!visible);
+                }
                 if visible {
                     let _ = view.raise();
                 }
@@ -731,6 +737,28 @@ impl App {
         }));
         unsafe {
             view.core.add_NavigationCompleted(&handler, &mut token)?;
+        }
+
+        // Audio: remember when a page is making sound so Memory Saver never
+        // sleeps it. Same guard Gunwale uses (playing_audio/loading).
+        let h_id = id.clone();
+        let handler = IsDocumentPlayingAudioChangedEventHandler::create(Box::new(move |sender, _| {
+            if let (Some(app), Some(s)) = (app(), sender) {
+                if let Ok(s8) = s.cast::<ICoreWebView2_8>() {
+                    let mut playing = BOOL(0);
+                    if unsafe { s8.IsDocumentPlayingAudio(&mut playing) }.is_ok() {
+                        let playing = playing.as_bool();
+                        app.update_tab(&h_id, |t| t.audible = playing);
+                        app.send_tabs();
+                    }
+                }
+            }
+            Ok(())
+        }));
+        if let Ok(v8) = view.core.cast::<ICoreWebView2_8>() {
+            unsafe {
+                let _ = v8.add_IsDocumentPlayingAudioChanged(&handler, &mut token);
+            }
         }
 
         // Context menu: replace WebView2's default menu with the browser's own.
@@ -1524,9 +1552,18 @@ impl App {
         let active = self.active.borrow().clone();
         let to_sleep = {
             let tabs = self.tabs.borrow();
-            let entries: Vec<(String, u64, bool, bool, bool)> = tabs
+            let entries: Vec<(String, u64, bool, bool, bool, bool)> = tabs
                 .iter()
-                .map(|t| (t.id.clone(), t.last_used.get(), t.view.is_some(), t.private, t.suspended))
+                .map(|t| {
+                    (
+                        t.id.clone(),
+                        t.last_used.get(),
+                        t.view.is_some(),
+                        t.private,
+                        t.suspended,
+                        t.audible || t.loading,
+                    )
+                })
                 .collect();
             util::sleep_candidates(&entries, active.as_deref(), now, minutes)
         };
@@ -1567,7 +1604,12 @@ impl App {
             let tabs = self.tabs.borrow();
             tabs.iter()
                 .filter(|t| {
-                    Some(&t.id) != active.as_ref() && !t.private && t.view.is_some() && !t.suspended
+                    Some(&t.id) != active.as_ref()
+                        && !t.private
+                        && t.view.is_some()
+                        && !t.suspended
+                        && !t.audible
+                        && !t.loading
                 })
                 .map(|t| t.id.clone())
                 .collect()

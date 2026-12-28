@@ -381,7 +381,7 @@ pub fn autofill_script(username: &str, password: &str) -> String {
 /// Tabs that may be put to sleep: idle long enough, still owning a webview,
 /// not private, not already suspended, and not the active one.
 pub fn sleep_candidates(
-    tabs: &[(String, u64, bool, bool, bool)],
+    tabs: &[(String, u64, bool, bool, bool, bool)],
     active: Option<&str>,
     now: u64,
     minutes: u64,
@@ -391,10 +391,11 @@ pub fn sleep_candidates(
     }
     let idle_ms = minutes * 60_000;
     tabs.iter()
-        .filter(|(id, last_used, has_view, private, suspended)| {
+        .filter(|(id, last_used, has_view, private, suspended, busy)| {
             *has_view
                 && !*private
                 && !*suspended
+                && !*busy
                 && Some(id.as_str()) != active
                 && now.saturating_sub(*last_used) > idle_ms
         })
@@ -527,8 +528,8 @@ mod tests {
 mod sleep_tests {
     use super::sleep_candidates;
 
-    fn entry(id: &str, last: u64, view: bool, private: bool, suspended: bool) -> (String, u64, bool, bool, bool) {
-        (id.to_string(), last, view, private, suspended)
+    fn entry(id: &str, last: u64, view: bool, private: bool, suspended: bool) -> (String, u64, bool, bool, bool, bool) {
+        (id.to_string(), last, view, private, suspended, false)
     }
 
     #[test]
@@ -541,6 +542,7 @@ mod sleep_tests {
             entry("viewless", now - 120_000, false, false, false),
             entry("sleeping", now - 120_000, true, false, true),
             entry("fresh", now - 1_000, true, false, false),
+            ("busy".to_string(), now - 120_000, true, false, false, true),
         ];
         assert_eq!(sleep_candidates(&tabs, Some("active"), now, 1), vec!["idle".to_string()]);
     }
