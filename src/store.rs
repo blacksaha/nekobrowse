@@ -27,6 +27,8 @@ pub struct Settings {
     pub dns_over_https: String, // empty = system resolver
     pub restore_session: bool,
     pub sleep_minutes: u32,
+    /// Menit sebelum tab Meteor menutup diri (5-60).
+    pub meteor_minutes: u32,
     pub bookmark_bar: bool,
     pub show_home_button: bool,
     pub default_zoom: f64,
@@ -65,6 +67,7 @@ impl Default for Settings {
             dns_over_https: String::new(),
             restore_session: true,
             sleep_minutes: 30,
+            meteor_minutes: 15,
             bookmark_bar: true,
             show_home_button: true,
             default_zoom: 1.0,
@@ -107,6 +110,7 @@ impl Settings {
             self.dns_over_https.clear();
         }
         self.sleep_minutes = self.sleep_minutes.clamp(0, 24 * 60);
+        self.meteor_minutes = self.meteor_minutes.clamp(5, 60);
         self.profile_name = self.profile_name.trim().chars().take(40).collect();
         if self.profile_name.is_empty() {
             self.profile_name = "Profil lokal".into();

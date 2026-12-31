@@ -43,7 +43,7 @@ const APP_BYTES: &[u8] = include_bytes!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../target/release/nekobrowse.exe"
 ));
-const APP_VERSION: &str = "1.0.0";
+const APP_VERSION: &str = "1.1.0";
 const APP_NAME: &str = "NekoBrowse";
 
 const UI_HTML: &str = include_str!("../ui/index.html");

@@ -42,6 +42,7 @@
       menuSearch: "Cari menu…", menuEmpty: "Tidak ada menu yang cocok", menuHint: "Esc tutup",
       menuProfile: "Profil lokal", menuAccountless: "Tidak masuk ke akun",
       gTab: "Tab", gView: "Tampilan", gSave: "Simpanan", gImport: "Impor & ekspor", gPage: "Halaman", gPerf: "Kinerja", gApp: "Aplikasi", gDanger: "Bahaya",
+      meteorTab: "Tab Meteor (menutup sendiri)", readerView: "Mode baca",
     },
     en: {
       newTab: "New tab", newPrivate: "New private tab", reopen: "Reopen closed tab",
@@ -55,6 +56,7 @@
       menuSearch: "Search menu…", menuEmpty: "No matching menu items", menuHint: "Esc to close",
       menuProfile: "Local profile", menuAccountless: "Not signed in",
       gTab: "Tab", gView: "View", gSave: "Saved", gImport: "Import & export", gPage: "Page", gPerf: "Performance", gApp: "App", gDanger: "Danger",
+      meteorTab: "Meteor tab (self-closing)", readerView: "Reader view",
     },
     es: {
       newTab: "Nueva pestaña", newPrivate: "Pestaña privada", reopen: "Reabrir pestaña cerrada",
@@ -68,6 +70,7 @@
       menuSearch: "Buscar menú…", menuEmpty: "Ningún elemento coincide", menuHint: "Esc para cerrar",
       menuProfile: "Perfil local", menuAccountless: "Sin iniciar sesión",
       gTab: "Pestaña", gView: "Vista", gSave: "Guardado", gImport: "Importar y exportar", gPage: "Página", gPerf: "Rendimiento", gApp: "Aplicación", gDanger: "Peligro",
+      meteorTab: "Pestaña Meteor (se cierra sola)", readerView: "Vista de lectura",
     },
   };
   const t = (key) => (I18N[S.settings.language] || I18N.id)[key] || I18N.id[key] || key;
@@ -498,6 +501,8 @@
         case "newtab": post({ type: "tab:new" }); break;
         case "newprivate": post({ type: "tab:new", private: true }); break;
         case "privatewindow": post({ type: "privatewindow" }); break;
+        case "meteor": post({ type: "meteor" }); break;
+        case "reader": post({ type: "page:reader" }); break;
         case "reopen": post({ type: "tab:reopen" }); break;
         case "topmost":
           topmostOn = !topmostOn;
@@ -604,7 +609,7 @@
   function renderDownloads(items) {
     const list = $("#dl-list");
     list.innerHTML = "";
-    const running = items.filter((d) => d.state === "running").length;
+    const running = items.filter((d) => d.state === "running" || d.state === "paused").length;
     const badge = $("#dl-badge");
     badge.hidden = running === 0;
     badge.textContent = String(running);
@@ -619,17 +624,22 @@
       el.innerHTML = `
         <div class="dl-top">
           <span class="dl-name"></span>
-          <span class="dl-state ${d.state}">${d.state === "done" ? "Selesai" : d.state === "cancelled" ? "Dibatalkan" : d.state === "failed" ? "Gagal" : pct + "%"}</span>
+          <span class="dl-state ${d.state}">${d.state === "done" ? "Selesai" : d.state === "cancelled" ? "Dibatalkan" : d.state === "failed" ? "Gagal" : d.state === "paused" ? "Dijeda" : pct + "%"}</span>
         </div>
         <div class="dl-bar"><i style="width:${d.total ? pct : d.state === "running" ? 100 : 0}%"></i></div>
         <div class="dl-actions">
-          ${d.state === "running" ? '<button class="link-btn act-cancel">Batal</button>' : ""}
+          ${d.state === "running" ? '<button class="link-btn act-pause">Jeda</button>' : d.state === "paused" ? '<button class="link-btn act-resume">Lanjut</button>' : ""}
+          ${d.state === "running" || d.state === "paused" ? '<button class="link-btn act-cancel">Batal</button>' : ""}
           <button class="link-btn act-open">Buka</button>
           <button class="link-btn act-show">Folder</button>
         </div>`;
       el.querySelector(".dl-name").textContent = d.filename;
       const cancel = el.querySelector(".act-cancel");
       if (cancel) cancel.addEventListener("click", () => post({ type: "downloads:cancel", id: d.id }));
+      const pause = el.querySelector(".act-pause");
+      if (pause) pause.addEventListener("click", () => post({ type: "downloads:pause", id: d.id }));
+      const resume = el.querySelector(".act-resume");
+      if (resume) resume.addEventListener("click", () => post({ type: "downloads:resume", id: d.id }));
       el.querySelector(".act-open").addEventListener("click", () => post({ type: "downloads:open", path: d.path }));
       el.querySelector(".act-show").addEventListener("click", () => post({ type: "downloads:show", path: d.path }));
       list.appendChild(el);

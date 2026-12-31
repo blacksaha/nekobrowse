@@ -396,18 +396,22 @@ fn dispatch_ui(app: &App, v: &Value) {
                 }
             }
         }
-        "privatewindow" => {
+        "privatewindow" | "meteor" => {
             // A separate process = a separate window with its own ephemeral
             // WebView2 folder, sharing only settings/bookmarks with this one.
+            // "meteor" menambahkan hitung mundur: jendela menutup diri sendiri.
             if let Ok(exe) = std::env::current_exe() {
                 let cache = crate::store::cache_dir()
                     .join("private")
                     .join(format!("{}", crate::util::now_ms()));
                 let _ = std::fs::create_dir_all(&cache);
-                let _ = std::process::Command::new(exe)
-                    .arg("--private")
-                    .env("NEKO_CACHE_DIR", &cache)
-                    .spawn();
+                let mut cmd = std::process::Command::new(exe);
+                cmd.arg("--private").env("NEKO_CACHE_DIR", &cache);
+                if ty == "meteor" {
+                    let minutes = app.store.borrow().settings.meteor_minutes.max(1);
+                    cmd.env("NEKO_METEOR_MINUTES", minutes.to_string());
+                }
+                let _ = cmd.spawn();
             }
         }
 
@@ -518,6 +522,20 @@ fn dispatch_ui(app: &App, v: &Value) {
                     let _ = s.save_downloads();
                 }
                 app.send_downloads();
+            }
+        }
+
+        "downloads:pause" | "downloads:resume" => {
+            if let Some(id) = v["id"].as_str() {
+                app.download_action(id, if ty == "downloads:pause" { "pause" } else { "resume" });
+            }
+        }
+
+        "page:reader" => {
+            if let Some(tab) = app.active_tab() {
+                if let Some(view) = tab.view.as_ref() {
+                    let _ = view.execute(crate::assets::get("internal/reader.js").unwrap_or(""));
+                }
             }
         }
 

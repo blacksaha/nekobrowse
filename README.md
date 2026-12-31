@@ -8,13 +8,16 @@ tab bisa "tidur" saat tidak dipakai, dan dilengkapi fitur privasi bawaan.
 Unduh installer terbaru dari halaman rilis:
 **https://github.com/blacksaha/nekobrowse/releases/latest**
 
-Jalankan `NekoBrowse-Setup-1.0.0-x64.exe`. Pemasangan per pengguna (tanpa admin) ke
+Jalankan `NekoBrowse-Setup-1.1.0-x64.exe`. Pemasangan per pengguna (tanpa admin) ke
 `%LOCALAPPDATA%\Programs\NekoBrowse`, lengkap dengan shortcut dan entri
 "Aplikasi & fitur". Butuh WebView2 Runtime (sudah tersedia di Windows 10/11 modern).
 
 ## Fitur
 
 - Tab tidur otomatis (hemat memori) dengan pemulihan mulus
+- Tab Meteor: jendela privat yang menutup sendiri (5-60 menit) dan menghapus riwayat, cookie, serta folder datanya
+- Mode baca (reader view) untuk artikel, dengan pengatur ukuran teks
+- Unduhan bisa dijeda dan dilanjutkan
 - Anti-fingerprinting (canvas/GPU/hardware) dengan mode ketat opsional
 - Blokir cookie pihak ketiga
 - Bookmark (HTML/JSON, impor dari profil Chrome/Edge)

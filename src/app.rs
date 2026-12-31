@@ -14,7 +14,7 @@ use windows::Win32::UI::HiDpi::GetSystemMetricsForDpi;
 use windows::Win32::UI::Input::KeyboardAndMouse::ReleaseCapture;
 use windows::Win32::UI::WindowsAndMessaging::{
     DefWindowProcW, GetClientRect, GetWindowRect, IsZoomed, KillTimer, PostMessageW,
-    RegisterWindowMessageW, SendMessageW, SetTimer, SetWindowPos, ShowWindow,
+    RegisterWindowMessageW, SendMessageW, SetTimer, SetWindowPos, SetWindowTextW, ShowWindow,
     SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE, SM_CXFRAME, SM_CXPADDEDBORDER, SM_CYFRAME, WM_CLOSE,
     WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_NCCALCSIZE, WM_SIZE, MINMAXINFO,
     NCCALCSIZE_PARAMS, SWP_NOACTIVATE, SWP_NOZORDER,
@@ -98,6 +98,21 @@ impl Tab {
     }
 }
 
+/// Hapus folder data sementara setelah proses ini keluar: file WebView2 masih
+/// terkunci selama browser hidup, jadi penghapusan dititipkan ke proses
+/// pembersih (`--cleanup-dir`) yang mencoba berulang.
+fn cleanup_dir_later(dir: &Path) {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    if let Ok(exe) = std::env::current_exe() {
+        let _ = std::process::Command::new(exe)
+            .arg("--cleanup-dir")
+            .arg(dir)
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn();
+    }
+}
+
 /// Turn internal URLs into their friendly form for the omnibox.
 pub fn pretty_url(url: &str) -> String {
     if let Some(rest) = url.strip_prefix("https://neko.local/") {
@@ -150,6 +165,9 @@ pub struct App {
     /// This process is a separate private window: it never reads or writes the
     /// shared session/window state, and starts with one InPrivate tab.
     pub private_window: Cell<bool>,
+    /// Batas waktu tab Meteor (unix ms, 0 = bukan tab Meteor). Saat lewat,
+    /// jendela menutup diri dan folder datanya sementara dihapus.
+    pub meteor_deadline: Cell<u64>,
 }
 
 /// WM_APP + 1: a worker thread has a diagnostics result ready.
@@ -264,6 +282,7 @@ impl App {
             pending_password: RefCell::new(None),
             diag_results: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
             private_window: Cell::new(private_mode),
+            meteor_deadline: Cell::new(0),
         });
         APP.with(|slot| *slot.borrow_mut() = Some(app.clone()));
         app.start()?;
@@ -292,6 +311,18 @@ impl App {
         self.layout();
         unsafe {
             let _ = SetTimer(Some(self.hwnd), 1, 60_000, None);
+        }
+        // Tab Meteor: menutup diri setelah N menit, seperti meteor yang habis.
+        if let Ok(raw) = std::env::var("NEKO_METEOR_MINUTES") {
+            if let Ok(min) = raw.trim().parse::<u32>() {
+                if min > 0 {
+                    self.meteor_deadline.set(util::now_ms() + (min as u64) * 60_000);
+                    self.meteor_tick();
+                    unsafe {
+                        let _ = SetTimer(Some(self.hwnd), 2, 1_000, None);
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -1376,8 +1407,13 @@ impl App {
                     let s = app.store.borrow();
                     s.downloads.iter().find(|d| d.id == h_id).map(|d| d.state == "cancelled").unwrap_or(false)
                 };
+                let paused = {
+                    let s = app.store.borrow();
+                    s.downloads.iter().find(|d| d.id == h_id).map(|d| d.state == "paused").unwrap_or(false)
+                };
                 let label = match state {
                     COREWEBVIEW2_DOWNLOAD_STATE_COMPLETED => "done",
+                    COREWEBVIEW2_DOWNLOAD_STATE_INTERRUPTED if paused => "paused",
                     COREWEBVIEW2_DOWNLOAD_STATE_INTERRUPTED if cancelled => "cancelled",
                     COREWEBVIEW2_DOWNLOAD_STATE_INTERRUPTED => "failed",
                     _ => "running",
@@ -1391,7 +1427,7 @@ impl App {
                     }
                     let _ = s.save_downloads();
                 }
-                if label != "running" {
+                if label != "running" && label != "paused" {
                     app.downloads_active.borrow_mut().retain(|(d, _)| d != &h_id);
                     app.ui_send(&serde_json::json!({
                         "type": "toast",
@@ -1411,6 +1447,61 @@ impl App {
             let _ = op.add_StateChanged(&handler, &mut token);
         }
         self.downloads_active.borrow_mut().push((id.clone(), op));
+        self.send_downloads();
+    }
+
+    /// Hitung mundur tab Meteor; saat habis, jendela menutup diri.
+    pub fn meteor_tick(&self) {
+        let deadline = self.meteor_deadline.get();
+        if deadline == 0 {
+            return;
+        }
+        let now = util::now_ms();
+        if now >= deadline {
+            self.meteor_deadline.set(0);
+            unsafe {
+                let _ = PostMessageW(Some(self.hwnd), WM_CLOSE, WPARAM(0), LPARAM(0));
+            }
+            return;
+        }
+        let left = (deadline - now) / 1000;
+        let text = HSTRING::from(format!("NekoBrowse Meteor - {:02}:{:02}", left / 60, left % 60));
+        unsafe {
+            let _ = SetWindowTextW(self.hwnd, &text);
+        }
+    }
+
+    /// Jeda, lanjutkan atau batalkan unduhan aktif berdasarkan id.
+    pub fn download_action(&self, id: &str, action: &str) {
+        let op = self
+            .downloads_active
+            .borrow()
+            .iter()
+            .find(|(d, _)| d == id)
+            .map(|(_, o)| o.clone());
+        if let Some(op) = op {
+            unsafe {
+                let _ = match action {
+                    "pause" => op.Pause(),
+                    "resume" => op.Resume(),
+                    "cancel" => op.Cancel(),
+                    _ => Ok(()),
+                };
+            }
+        }
+        {
+            let mut s = self.store.borrow_mut();
+            let state = match action {
+                "pause" => "paused",
+                "resume" => "running",
+                "cancel" => "cancelled",
+                _ => return,
+            };
+            if let Some(d) = s.downloads.iter_mut().find(|d| d.id == id) {
+                d.state = state.into();
+            }
+            let _ = s.save_downloads();
+        }
         self.send_downloads();
     }
 
@@ -1816,13 +1907,23 @@ impl App {
             WM_TIMER => {
                 if wparam.0 == 1 {
                     self.tick();
+                } else if wparam.0 == 2 {
+                    self.meteor_tick();
                 }
                 Some(LRESULT(0))
             }
             WM_CLOSE => {
                 self.save_state();
+                // Jendela privat/Meteor memakai folder data sementara: hapus
+                // setelah proses keluar, karena file WebView2 masih terkunci.
+                if self.private_window.get() {
+                    if let Some(dir) = std::env::var_os("NEKO_CACHE_DIR") {
+                        cleanup_dir_later(Path::new(&dir));
+                    }
+                }
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd), 1);
+                    let _ = KillTimer(Some(self.hwnd), 2);
                 }
                 // Fall through to DefWindowProc so the window is destroyed.
                 None

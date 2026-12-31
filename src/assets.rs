@@ -14,6 +14,7 @@ const FILES: &[(&str, &str)] = &[
     ("internal/404.html", include_str!("../ui/internal/404.html")),
     ("internal/error.html", include_str!("../ui/internal/error.html")),
     ("internal/error.js", include_str!("../ui/internal/error.js")),
+    ("internal/reader.js", include_str!("../ui/internal/reader.js")),
     ("internal/home.js", include_str!("../ui/internal/home.js")),
     ("internal/err404.js", include_str!("../ui/internal/err404.js")),
     ("internal/memory.html", include_str!("../ui/internal/memory.html")),
@@ -23,6 +24,11 @@ const FILES: &[(&str, &str)] = &[
     ("internal/settings.html", include_str!("../ui/internal/settings.html")),
     ("internal/settings.js", include_str!("../ui/internal/settings.js")),
 ];
+
+/// Ambil isi aset UI yang di-embed berdasarkan nama (mis. "internal/reader.js").
+pub fn get(name: &str) -> Option<&'static str> {
+    FILES.iter().find(|(n, _)| *n == name).map(|(_, c)| *c)
+}
 
 pub fn write_ui(dir: &Path) -> std::io::Result<()> {
     for (name, content) in FILES {
