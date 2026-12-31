@@ -95,50 +95,76 @@
   <div id="suggest-panel" class="panel" hidden></div>
 
   <div id="menu-panel" class="panel menu" hidden>
-    <button class="menu-item profile-item" data-cmd="settings">
-      <span class="avatar">N</span>
-      <span class="profile-text"><span class="mi-label">Profil lokal</span><span class="profile-sub">Tidak masuk ke akun</span></span>
-    </button>
-    <div class="menu-sep"></div>
-    <button class="menu-item" data-cmd="newtab"><span class="mi-label" data-i18n="newTab">Tab baru</span><kbd>Ctrl+T</kbd></button>
-    <button class="menu-item" data-cmd="newprivate"><span class="mi-label" data-i18n="newPrivate">Tab privat</span><kbd>Ctrl+Shift+N</kbd></button>
-<button class="menu-item" data-cmd="privatewindow"><span class="mi-label">Jendela privat baru</span></button>
-    <button class="menu-item" data-cmd="reopen"><span class="mi-label" data-i18n="reopen">Buka tab yang ditutup</span><kbd>Ctrl+Shift+T</kbd></button>
-    <button class="menu-item" data-cmd="topmost"><span class="mi-label">Selalu di atas</span></button>
-    <div class="menu-sep"></div>
-    <button class="menu-item" data-cmd="updatecheck"><span class="mi-label" data-i18n="updateCheck">Cek pembaruan</span></button>
-    <button class="menu-item" data-cmd="forcedark"><span class="mi-label" data-i18n="forceDark">Mode gelap otomatis</span></button>
-    <button class="menu-item" data-cmd="bmimport"><span class="mi-label" data-i18n="importBm">Impor bookmark (HTML/JSON)</span></button>
-    <button class="menu-item" data-cmd="bmchrome"><span class="mi-label" data-i18n="importChrome">Impor bookmark dari Chrome</span></button>
-    <button class="menu-item" data-cmd="bmexport"><span class="mi-label" data-i18n="exportBm">Ekspor bookmark (HTML)</span></button>
-    <button class="menu-item" data-cmd="bookmarkbar"><span class="mi-label" data-i18n="bookmarkBar">Bar bookmark</span></button>
-    <button class="menu-item" data-cmd="bookmarks"><span class="mi-label" data-i18n="bookmarks">Bookmark</span></button>
-    <button class="menu-item" data-cmd="history"><span class="mi-label" data-i18n="history">Riwayat</span></button>
-    <button class="menu-item" data-cmd="passwords"><span class="mi-label">Impor sandi (CSV)</span></button>
-    <button class="menu-item" data-cmd="downloads"><span class="mi-label" data-i18n="downloads">Unduhan</span></button>
-    <button class="menu-item" data-cmd="extensions"><span class="mi-label" data-i18n="extensions">Ekstensi</span></button>
-<button class="menu-item" data-cmd="userscript"><span class="mi-label">Impor user script (.js)</span></button>
-    <div class="menu-sep"></div>
-    <div class="menu-zoom">
-      <span data-i18n="zoom">Zoom</span>
-      <button id="zoom-out" class="icon-btn small">−</button>
-      <span id="zoom-value">100%</span>
-      <button id="zoom-in" class="icon-btn small">+</button>
+    <div class="menu-head">
+      <button class="menu-profile" data-cmd="settings" title="Pengaturan profil">
+        <span class="avatar">N</span>
+        <span class="profile-text"><span class="mi-label" data-i18n="menuProfile">Profil lokal</span><span class="profile-sub" data-i18n="menuAccountless">Tidak masuk ke akun</span></span>
+        <svg class="menu-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3"/></svg>
+      </button>
+      <input id="menu-search" type="text" placeholder="Cari menu…" autocomplete="off" spellcheck="false">
     </div>
-    <button class="menu-item" data-cmd="translate"><span class="mi-label">Terjemahkan halaman</span></button>
-<button class="menu-item" data-cmd="find"><span class="mi-label" data-i18n="find">Cari di halaman</span><kbd>Ctrl+F</kbd></button>
-    <button class="menu-item" data-cmd="print"><span class="mi-label">Cetak</span><kbd>Ctrl+P</kbd></button>
-    <button class="menu-item" data-cmd="pdf"><span class="mi-label">Simpan sebagai PDF</span></button>
-    <button class="menu-item" data-cmd="shot"><span class="mi-label">Tangkap halaman (PNG)</span></button>
-    <button class="menu-item" data-cmd="taskmanager"><span class="mi-label">Task manager</span></button>
-    <button class="menu-item" data-cmd="sleepothers"><span class="mi-label">Tidurkan tab lain</span></button>
-    <button class="menu-item" data-cmd="devtools"><span class="mi-label" data-i18n="devtools">Alat pengembang</span><kbd>F12</kbd></button>
-    <div class="menu-sep"></div>
-    <button class="menu-item" data-cmd="defaultapps"><span class="mi-label">Jadikan browser default</span></button>
-    <button class="menu-item" data-cmd="settings"><span class="mi-label" data-i18n="settings">Pengaturan</span></button>
-    <button class="menu-item" data-cmd="about"><span class="mi-label" data-i18n="about">Tentang NekoBrowse</span></button>
-    <div class="menu-sep"></div>
-    <button class="menu-item" data-cmd="quit"><span class="mi-label" data-i18n="quit">Keluar</span><kbd>Alt+F4</kbd></button>
+    <div class="menu-body" id="menu-body">
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gTab">Tab</div>
+        <button class="menu-item" data-cmd="newtab"><span class="mi-label" data-i18n="newTab">Tab baru</span><kbd>Ctrl+T</kbd></button>
+        <button class="menu-item" data-cmd="newprivate"><span class="mi-label" data-i18n="newPrivate">Tab privat</span><kbd>Ctrl+Shift+N</kbd></button>
+        <button class="menu-item" data-cmd="privatewindow"><span class="mi-label">Jendela privat baru</span></button>
+        <button class="menu-item" data-cmd="reopen"><span class="mi-label" data-i18n="reopen">Buka tab yang ditutup</span><kbd>Ctrl+Shift+T</kbd></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gView">Tampilan</div>
+        <div class="menu-zoom">
+          <span>Zoom</span>
+          <button id="zoom-out" class="icon-btn small" title="Perkecil">−</button>
+          <span id="zoom-value">100%</span>
+          <button id="zoom-in" class="icon-btn small" title="Perbesar">+</button>
+        </div>
+        <button class="menu-item" data-cmd="bookmarkbar"><span class="mi-label" data-i18n="bookmarkBar">Bar bookmark</span><span class="mi-check">✓</span></button>
+        <button class="menu-item" data-cmd="forcedark"><span class="mi-label" data-i18n="forceDark">Mode gelap otomatis</span><span class="mi-check">✓</span></button>
+        <button class="menu-item" data-cmd="topmost"><span class="mi-label">Selalu di atas</span><span class="mi-check">✓</span></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gSave">Simpanan</div>
+        <button class="menu-item" data-cmd="bookmarks"><span class="mi-label" data-i18n="bookmarks">Bookmark</span></button>
+        <button class="menu-item" data-cmd="history"><span class="mi-label" data-i18n="history">Riwayat</span></button>
+        <button class="menu-item" data-cmd="downloads"><span class="mi-label" data-i18n="downloads">Unduhan</span></button>
+        <button class="menu-item" data-cmd="extensions"><span class="mi-label" data-i18n="extensions">Ekstensi</span></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gImport">Impor &amp; ekspor</div>
+        <button class="menu-item" data-cmd="bmimport"><span class="mi-label" data-i18n="importBm">Impor bookmark (HTML/JSON)</span></button>
+        <button class="menu-item" data-cmd="bmchrome"><span class="mi-label" data-i18n="importChrome">Impor bookmark dari Chrome</span></button>
+        <button class="menu-item" data-cmd="bmexport"><span class="mi-label" data-i18n="exportBm">Ekspor bookmark (HTML)</span></button>
+        <button class="menu-item" data-cmd="passwords"><span class="mi-label">Impor sandi (CSV)</span></button>
+        <button class="menu-item" data-cmd="userscript"><span class="mi-label">Impor user script (.js)</span></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gPage">Halaman</div>
+        <button class="menu-item" data-cmd="find"><span class="mi-label" data-i18n="find">Cari di halaman</span><kbd>Ctrl+F</kbd></button>
+        <button class="menu-item" data-cmd="translate"><span class="mi-label">Terjemahkan halaman</span></button>
+        <button class="menu-item" data-cmd="print"><span class="mi-label">Cetak</span><kbd>Ctrl+P</kbd></button>
+        <button class="menu-item" data-cmd="pdf"><span class="mi-label">Simpan sebagai PDF</span></button>
+        <button class="menu-item" data-cmd="shot"><span class="mi-label">Tangkap halaman (PNG)</span></button>
+        <button class="menu-item" data-cmd="devtools"><span class="mi-label" data-i18n="devtools">Alat pengembang</span><kbd>F12</kbd></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gPerf">Kinerja</div>
+        <button class="menu-item" data-cmd="taskmanager"><span class="mi-label">Task manager</span></button>
+        <button class="menu-item" data-cmd="sleepothers"><span class="mi-label">Tidurkan tab lain</span></button>
+      </div>
+      <div class="menu-group">
+        <div class="menu-title" data-i18n="gApp">Aplikasi</div>
+        <button class="menu-item" data-cmd="updatecheck"><span class="mi-label" data-i18n="updateCheck">Cek pembaruan</span></button>
+        <button class="menu-item" data-cmd="defaultapps"><span class="mi-label">Jadikan browser default</span></button>
+        <button class="menu-item" data-cmd="settings"><span class="mi-label" data-i18n="settings">Pengaturan</span></button>
+        <button class="menu-item" data-cmd="about"><span class="mi-label" data-i18n="about">Tentang NekoBrowse</span></button>
+      </div>
+      <div class="menu-group">
+        <button class="menu-item danger" data-cmd="quit"><span class="mi-label" data-i18n="quit">Keluar</span><kbd>Alt+F4</kbd></button>
+      </div>
+      <div class="menu-empty" id="menu-empty" data-i18n="menuEmpty" hidden>Tidak ada menu yang cocok</div>
+    </div>
+    <div class="menu-foot"><span id="menu-hint" data-i18n="menuHint">Esc tutup</span></div>
   </div>
 
   <div id="downloads-panel" class="panel downloads" hidden>

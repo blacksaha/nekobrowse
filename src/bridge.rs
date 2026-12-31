@@ -65,7 +65,7 @@ fn dispatch_ui(app: &App, v: &Value) {
         }
         "win:minimize" => app.minimize(),
         "win:maximize" => app.toggle_maximize(),
-        "win:topmost" => app.toggle_topmost(),
+        "win:topmost" => app.set_topmost(v["on"].as_bool()),
         "win:close" => app.request_close(),
         "win:drag" => app.drag_window(),
 

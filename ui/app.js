@@ -39,6 +39,9 @@
       openAll: "Lihat semua", searchPlaceholder: "Cari atau masukkan alamat",
       welcomeSub: "Selamat datang! Pilih bahasa, lalu mulai menjelajah.", start: "Mulai", bookmarkBar: "Bar bookmark", noBookmarks: "Belum ada bookmark", importBm: "Impor bookmark (HTML/JSON)", importChrome: "Impor bookmark dari Chrome", exportBm: "Ekspor bookmark (HTML)", forceDark: "Mode gelap otomatis", updateCheck: "Cek pembaruan",
       privacyNote: "Tanpa akun. Data tetap di perangkat Anda.",
+      menuSearch: "Cari menu…", menuEmpty: "Tidak ada menu yang cocok", menuHint: "Esc tutup",
+      menuProfile: "Profil lokal", menuAccountless: "Tidak masuk ke akun",
+      gTab: "Tab", gView: "Tampilan", gSave: "Simpanan", gImport: "Impor & ekspor", gPage: "Halaman", gPerf: "Kinerja", gApp: "Aplikasi", gDanger: "Bahaya",
     },
     en: {
       newTab: "New tab", newPrivate: "New private tab", reopen: "Reopen closed tab",
@@ -49,6 +52,9 @@
       openAll: "See all", searchPlaceholder: "Search or enter address",
       welcomeSub: "Welcome! Pick a language, then start browsing.", start: "Get started", bookmarkBar: "Bookmarks bar", noBookmarks: "No bookmarks yet", importBm: "Import bookmarks (HTML)", exportBm: "Export bookmarks (HTML)", forceDark: "Auto dark mode", updateCheck: "Check for updates",
       privacyNote: "No account. Your data stays on this device.",
+      menuSearch: "Search menu…", menuEmpty: "No matching menu items", menuHint: "Esc to close",
+      menuProfile: "Local profile", menuAccountless: "Not signed in",
+      gTab: "Tab", gView: "View", gSave: "Saved", gImport: "Import & export", gPage: "Page", gPerf: "Performance", gApp: "App", gDanger: "Danger",
     },
     es: {
       newTab: "Nueva pestaña", newPrivate: "Pestaña privada", reopen: "Reabrir pestaña cerrada",
@@ -59,12 +65,17 @@
       openAll: "Ver todo", searchPlaceholder: "Buscar o escribir dirección",
       welcomeSub: "¡Bienvenido! Elige un idioma y empieza a navegar.", start: "Empezar", bookmarkBar: "Barra de marcadores", noBookmarks: "Sin marcadores", importBm: "Importar marcadores (HTML)", exportBm: "Exportar marcadores (HTML)", forceDark: "Modo oscuro automático", updateCheck: "Buscar actualizaciones",
       privacyNote: "Sin cuenta. Tus datos se quedan en este dispositivo.",
+      menuSearch: "Buscar menú…", menuEmpty: "Ningún elemento coincide", menuHint: "Esc para cerrar",
+      menuProfile: "Perfil local", menuAccountless: "Sin iniciar sesión",
+      gTab: "Pestaña", gView: "Vista", gSave: "Guardado", gImport: "Importar y exportar", gPage: "Página", gPerf: "Rendimiento", gApp: "Aplicación", gDanger: "Peligro",
     },
   };
   const t = (key) => (I18N[S.settings.language] || I18N.id)[key] || I18N.id[key] || key;
 
   function applyLanguage() {
     $("#urlbar").placeholder = t("searchPlaceholder");
+    const ms = $("#menu-search");
+    if (ms) ms.placeholder = t("menuSearch");
     $$("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       el.textContent = t(key);
@@ -82,7 +93,7 @@
   // ---------- theme ----------
   const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
   function applyTheme() {
-    const prof = $(".profile-item .mi-label");
+    const prof = $(".menu-profile .mi-label");
     if (prof) prof.textContent = S.settings.profile_name || "Profil lokal";
     const pref = S.settings.theme || "system";
     const dark = pref === "dark" || (pref === "system" && mqDark.matches);
@@ -388,6 +399,7 @@
     S.menuOpen = !S.menuOpen;
     S.suggestOpen = false;
     syncOverlay();
+    if (S.menuOpen) resetMenu();
   });
   $("#btn-downloads").addEventListener("click", () => {
     S.downloadsOpen = !S.downloadsOpen;
@@ -412,6 +424,71 @@
   });
   $("#strip-fill").addEventListener("dblclick", () => post({ type: "win:maximize" }));
 
+  // ---------- menu ----------
+  const menuSearch = $("#menu-search");
+  let menuSel = -1;
+  let topmostOn = false;
+  const menuItems = () => $$("#menu-panel .menu-item");
+  function visibleMenuItems() {
+    return menuItems().filter((b) => !b.hidden && b.offsetParent !== null);
+  }
+  function highlightMenu() {
+    const items = visibleMenuItems();
+    items.forEach((b, i) => b.classList.toggle("sel", i === menuSel));
+    const sel = items[menuSel];
+    if (sel) sel.scrollIntoView({ block: "nearest" });
+    $("#menu-hint").textContent = sel
+      ? sel.querySelector(".mi-label").textContent
+      : t("menuHint");
+  }
+  function filterMenu() {
+    const q = menuSearch.value.trim().toLowerCase();
+    menuItems().forEach((b) => {
+      const label = (b.querySelector(".mi-label") || b).textContent.toLowerCase();
+      b.hidden = q !== "" && !label.includes(q);
+    });
+    const groups = $$("#menu-panel .menu-group");
+    groups.forEach((g) => { g.hidden = !g.querySelector(".menu-item:not([hidden])"); });
+    $("#menu-empty").hidden = !(q !== "" && groups.every((g) => g.hidden));
+    highlightMenu();
+  }
+  function resetMenu() {
+    menuSearch.value = "";
+    menuSel = -1;
+    const tg = { bookmarkbar: S.settings.bookmark_bar, forcedark: S.settings.force_dark, topmost: topmostOn };
+    $$("#menu-panel [data-cmd]").forEach((b) => {
+      if (b.dataset.cmd in tg) b.classList.toggle("on", !!tg[b.dataset.cmd]);
+    });
+    filterMenu();
+    $("#menu-body").scrollTop = 0;
+    menuSearch.focus();
+  }
+  menuSearch.addEventListener("input", () => { menuSel = -1; filterMenu(); });
+  menuSearch.addEventListener("keydown", (e) => {
+    const items = visibleMenuItems();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!items.length) return;
+      if (e.key === "ArrowDown") menuSel = (menuSel + 1) % items.length;
+      else menuSel = menuSel <= 0 ? items.length - 1 : menuSel - 1;
+      highlightMenu();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = items[menuSel >= 0 ? menuSel : 0];
+      if (target) target.click();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      S.menuOpen = false;
+      syncOverlay();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && S.menuOpen && document.activeElement !== menuSearch) {
+      S.menuOpen = false;
+      syncOverlay();
+    }
+  });
+
   // menu items
   $$("#menu-panel [data-cmd]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -422,7 +499,11 @@
         case "newprivate": post({ type: "tab:new", private: true }); break;
         case "privatewindow": post({ type: "privatewindow" }); break;
         case "reopen": post({ type: "tab:reopen" }); break;
-        case "topmost": post({ type: "win:topmost" }); break;
+        case "topmost":
+          topmostOn = !topmostOn;
+          post({ type: "win:topmost", on: topmostOn });
+          toast(topmostOn ? "Selalu di atas: aktif" : "Selalu di atas: nonaktif");
+          break;
         case "forcedark":
           S.settings.force_dark = !S.settings.force_dark;
           post({ type: "settings:set", key: "force_dark", value: S.settings.force_dark });
@@ -438,12 +519,13 @@
         case "pdf": post({ type: "page:pdf" }); break;
         case "shot": post({ type: "page:capture" }); break;
         case "taskmanager": post({ type: "taskmanager" }); break;
-        case "sleepothers": post({ type: "tabs:sleep-others" }); break;
+        case "sleepothers": post({ type: "tabs:sleep-others" }); toast("Tab lain ditidurkan"); break;
         case "defaultapps": post({ type: "defaultapps" }); break;
         case "bookmarkbar":
           S.settings.bookmark_bar = !S.settings.bookmark_bar;
           post({ type: "settings:set", key: "bookmark_bar", value: S.settings.bookmark_bar });
           renderBookmarks();
+          toast(S.settings.bookmark_bar ? "Bar bookmark ditampilkan" : "Bar bookmark disembunyikan");
           break;
         case "bookmarks": post({ type: "nav:go", url: "neko://bookmarks" }); break;
         case "history": post({ type: "nav:go", url: "neko://history" }); break;

@@ -1899,12 +1899,17 @@ impl App {
 
     /// Keep the window above others, or stop doing so. Ported from ZIVAR.
     pub fn toggle_topmost(&self) {
+        self.set_topmost(None);
+    }
+
+    /// Pins or unpins the window; `None` flips the current state.
+    pub fn set_topmost(&self, want: Option<bool>) {
         use windows::Win32::UI::WindowsAndMessaging::{
             GetWindowLongW, GWL_EXSTYLE, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE,
             SWP_NOSIZE, WS_EX_TOPMOST,
         };
         let ex = unsafe { GetWindowLongW(self.hwnd, GWL_EXSTYLE) } as u32;
-        let on = ex & WS_EX_TOPMOST.0 == 0;
+        let on = want.unwrap_or(ex & WS_EX_TOPMOST.0 == 0);
         unsafe {
             let _ = SetWindowPos(
                 self.hwnd,
