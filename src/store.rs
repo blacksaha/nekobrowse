@@ -81,7 +81,8 @@ impl Default for Settings {
             strict_privacy: false,
             do_not_track: true,
             force_dark: false,
-            update_url: String::new(),
+            update_url: "https://raw.githubusercontent.com/blacksaha/nekobrowse/main/update.json"
+                .to_string(),
             wallpaper: String::new(),
             profile_name: "Profil lokal".into(),
             default_browser_prompted: false,

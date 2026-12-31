@@ -1,6 +1,6 @@
 [package]
 name = "nekobrowse-setup"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 description = "Pemasang NekoBrowse: per-user, tanpa admin, UI WebView2"
 license = "MIT"

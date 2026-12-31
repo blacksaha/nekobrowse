@@ -137,7 +137,9 @@
       <div class="ctl"><label class="sw"><input id="ask_download_dir" type="checkbox" data-key="ask_download_dir"><span></span></label></div></div>
     <div class="row"><label class="lbl">Browser default</label>
       <div class="ctl"><button data-cmd="defaultapps">Jadikan browser default</button></div></div>
-    <div class="row"><label class="lbl">Pembaruan</label>
+    <div class="row"><label class="lbl" for="update_url">URL manifest pembaruan <div class="hint">JSON berisi version, url, sha256</div></label>
+      <div class="ctl"><input id="update_url" type="text" data-key="update_url" placeholder="https://.../update.json"></div></div>
+    <div class="row"><label class="lbl">Pembaruan <div class="hint" id="update-status"></div></label>
       <div class="ctl"><button data-cmd="updatecheck">Cek pembaruan</button></div></div>
     <div class="row"><label class="lbl">Halaman NekoBrowse</label>
       <div class="ctl btns">

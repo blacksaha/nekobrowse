@@ -447,15 +447,7 @@ fn dispatch_ui(app: &App, v: &Value) {
         }
         "bookmarks:list" => send_bookmarks(app),
 
-        "update:check" => {
-            let url = app.store.borrow().settings.update_url.clone();
-            if url.is_empty() {
-                app.toast("URL manifest update belum diisi di pengaturan");
-            } else {
-                crate::update::spawn_check(url);
-                app.toast("Memeriksa pembaruan di latar belakang");
-            }
-        }
+        "update:check" => check_updates(app),
 
         "bookmarks:export" => export_bookmarks(app),
         "bookmarks:import" => {
@@ -709,15 +701,7 @@ fn dispatch_internal(app: &App, tab_id: &str, v: &Value) {
             });
             open_path("ms-settings:defaultapps?registeredAppUser=NekoBrowse");
         }
-        "update:check" => {
-            let url = app.store.borrow().settings.update_url.clone();
-            if url.is_empty() {
-                app.toast("URL manifest update belum diisi di pengaturan");
-            } else {
-                crate::update::spawn_check(url);
-                app.toast("Memeriksa pembaruan di latar belakang");
-            }
-        }
+        "update:check" => check_updates(app),
         _ => {}
     }
 }
@@ -954,6 +938,52 @@ fn set_setting(app: &App, key: &str, value: &Value) {
     if dns_changed {
         app.toast("Pengaturan DNS berlaku setelah NekoBrowse dibuka ulang");
     }
+}
+
+/// Cek pembaruan di latar belakang lalu laporkan hasilnya ke UI lewat WM_APP_UPDATE.
+fn check_updates(app: &App) {
+    let url = app.store.borrow().settings.update_url.trim().to_string();
+    if url.is_empty() {
+        app.toast("URL manifest update belum diisi di pengaturan");
+        return;
+    }
+    let results = app.update_results.clone();
+    let hwnd_addr = app.hwnd.0 as usize;
+    app.toast("Memeriksa pembaruan...");
+    std::thread::spawn(move || {
+        let dir = crate::store::data_dir().join("update");
+        let payload = match crate::update::check_and_stage(&url, &dir) {
+            Ok(Some(version)) => serde_json::json!({
+                "type": "update:status",
+                "state": "ready",
+                "version": version,
+                "message": format!("NekoBrowse {version} siap: dipasang otomatis saat aplikasi dibuka ulang"),
+            }),
+            Ok(None) => serde_json::json!({
+                "type": "update:status",
+                "state": "latest",
+                "version": crate::update::CURRENT_VERSION,
+                "message": format!("NekoBrowse sudah versi terbaru ({})", crate::update::CURRENT_VERSION),
+            }),
+            Err(e) => serde_json::json!({
+                "type": "update:status",
+                "state": "error",
+                "message": format!("Cek pembaruan gagal: {e}"),
+            }),
+        };
+        if let Ok(mut guard) = results.lock() {
+            guard.push(payload);
+        }
+        let hwnd = windows::Win32::Foundation::HWND(hwnd_addr as *mut std::ffi::c_void);
+        unsafe {
+            let _ = windows::Win32::UI::WindowsAndMessaging::PostMessageW(
+                Some(hwnd),
+                crate::app::WM_APP_UPDATE,
+                windows::Win32::Foundation::WPARAM(0),
+                windows::Win32::Foundation::LPARAM(0),
+            );
+        }
+    });
 }
 
 fn send_bookmarks(app: &App) {

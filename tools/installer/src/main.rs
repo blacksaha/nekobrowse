@@ -23,8 +23,9 @@ use windows::Win32::System::Com::{
 };
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, KEY_WRITE, REG_DWORD, REG_OPTION_NON_VOLATILE, REG_SZ, RegCloseKey,
-    RegCreateKeyExW, RegDeleteTreeW, RegSetValueExW,
+    HKEY, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, REG_DWORD, REG_OPTION_NON_VOLATILE, REG_SZ,
+    REG_VALUE_TYPE, RegCloseKey, RegCreateKeyExW, RegDeleteTreeW, RegOpenKeyExW, RegQueryValueExW,
+    RegSetValueExW,
 };
 use windows::Win32::UI::Shell::{IShellLinkW, ShellLink};
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -43,7 +44,7 @@ const APP_BYTES: &[u8] = include_bytes!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../target/release/nekobrowse.exe"
 ));
-const APP_VERSION: &str = "1.1.0";
+const APP_VERSION: &str = "1.2.0";
 const APP_NAME: &str = "NekoBrowse";
 
 const UI_HTML: &str = include_str!("../ui/index.html");
@@ -233,9 +234,12 @@ fn webview_data_dir() -> PathBuf {
 fn create_view(hwnd: HWND, uninstall: bool) -> Result<SetupView> {
     let data_dir = webview_data_dir();
     let _ = fs::create_dir_all(&data_dir);
+    let old = if uninstall { None } else { installed_version() };
     let html = UI_HTML
         .replace("__LOGO__", &logo_data_uri())
-        .replace("__MODE__", if uninstall { "uninstall" } else { "install" });
+        .replace("__MODE__", if uninstall { "uninstall" } else { "install" })
+        .replace("__OLDVER__", old.as_deref().unwrap_or(""))
+        .replace("__NEWVER__", APP_VERSION);
 
     unsafe {
         // 1. environment
@@ -428,7 +432,15 @@ fn install(
 
     progress(core, 30, "Menyalin NekoBrowse...");
     let exe = dir.join("nekobrowse.exe");
-    fs::write(&exe, APP_BYTES).map_err(|e| format!("nekobrowse.exe: {e}"))?;
+    fs::write(&exe, APP_BYTES).map_err(|e| {
+        if e.kind() == std::io::ErrorKind::PermissionDenied {
+            format!(
+                "NekoBrowse sedang berjalan dan mengunci berkasnya. Tutup NekoBrowse lalu coba lagi ({e})"
+            )
+        } else {
+            format!("nekobrowse.exe: {e}")
+        }
+    })?;
 
     progress(core, 45, "Menyiapkan penghapus...");
     let me = std::env::current_exe().map_err(|e| format!("lokasi pemasang: {e}"))?;
@@ -504,6 +516,44 @@ fn write_registry(dir: &Path, exe: &Path, uninstaller: &Path) -> bool {
     ok &= reg_dword(&key, "NoModify", 1);
     ok &= reg_dword(&key, "NoRepair", 1);
     ok
+}
+
+/// Versi NekoBrowse yang sudah terpasang (dibaca dari entri hapus-program).
+/// Hanya dianggap ada bila exe-nya benar-benar ada di folder pemasangan.
+fn installed_version() -> Option<String> {
+    if !install_dir().join("nekobrowse.exe").exists() {
+        return None;
+    }
+    unsafe {
+        let path = HSTRING::from(uninstall_key());
+        let mut h = HKEY::default();
+        if RegOpenKeyExW(HKEY_CURRENT_USER, &path, Some(0), KEY_READ, &mut h).0 != 0 {
+            return None;
+        }
+        let name = HSTRING::from("DisplayVersion");
+        let mut kind = REG_VALUE_TYPE::default();
+        let mut len: u32 = 0;
+        let mut out = None;
+        if RegQueryValueExW(h, &name, None, Some(&mut kind), None, Some(&mut len)).0 == 0
+            && len > 0
+        {
+            let mut buf = vec![0u8; len as usize];
+            if RegQueryValueExW(h, &name, None, Some(&mut kind), Some(buf.as_mut_ptr()), Some(&mut len)).0 == 0
+            {
+                let u16s: Vec<u16> = buf
+                    .chunks_exact(2)
+                    .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                    .collect();
+                let s = String::from_utf16_lossy(&u16s);
+                let s = s.trim_end_matches('\0').trim().to_string();
+                if !s.is_empty() {
+                    out = Some(s);
+                }
+            }
+        }
+        let _ = RegCloseKey(h);
+        out
+    }
 }
 
 fn reg_open(path: &str) -> Option<HKEY> {

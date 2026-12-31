@@ -64,6 +64,9 @@
       $("#engine").textContent = navigator.userAgent;
     } else if (m.type === "settings" && m.settings) {
       apply(m.settings);
+    } else if (m.type === "update:status") {
+      const el = $("#update-status");
+      if (el) el.textContent = m.message || "";
     }
   });
 

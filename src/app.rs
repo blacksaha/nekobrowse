@@ -162,6 +162,8 @@ pub struct App {
     pub pending_password: RefCell<Option<(String, String, String)>>,
     /// Diagnostics results from worker threads, drained by the window procedure.
     pub diag_results: std::sync::Arc<std::sync::Mutex<Vec<(String, serde_json::Value)>>>,
+    /// Hasil cek pembaruan dari thread latar, dikuras oleh window procedure.
+    pub update_results: std::sync::Arc<std::sync::Mutex<Vec<serde_json::Value>>>,
     /// This process is a separate private window: it never reads or writes the
     /// shared session/window state, and starts with one InPrivate tab.
     pub private_window: Cell<bool>,
@@ -172,6 +174,7 @@ pub struct App {
 
 /// WM_APP + 1: a worker thread has a diagnostics result ready.
 pub const WM_APP_DIAG: u32 = 0x8000 + 1;
+pub const WM_APP_UPDATE: u32 = 0x8000 + 2;
 
 impl App {
     pub fn run() -> Result<()> {
@@ -281,6 +284,7 @@ impl App {
             deferred: RefCell::new(Vec::new()),
             pending_password: RefCell::new(None),
             diag_results: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
+            update_results: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
             private_window: Cell::new(private_mode),
             meteor_deadline: Cell::new(0),
         });
@@ -1897,6 +1901,25 @@ impl App {
                 };
                 for (tab_id, payload) in results {
                     if let Some(tab) = self.tab_by_id(&tab_id) {
+                        if let Some(v) = &tab.view {
+                            let _ = v.post_json(&payload.to_string());
+                        }
+                    }
+                }
+                Some(LRESULT(0))
+            }
+            WM_APP_UPDATE => {
+                let results: Vec<serde_json::Value> = {
+                    let mut guard = self.update_results.lock().unwrap();
+                    std::mem::take(&mut *guard)
+                };
+                for payload in results {
+                    if let Some(msg) = payload.get("message").and_then(|m| m.as_str()) {
+                        self.toast(msg);
+                    }
+                    self.ui_send(&payload);
+                    // Halaman internal (mis. Setelan) yang sedang aktif juga menerima statusnya.
+                    if let Some(tab) = self.active_tab() {
                         if let Some(v) = &tab.view {
                             let _ = v.post_json(&payload.to_string());
                         }

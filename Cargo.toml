@@ -1,6 +1,6 @@
 [package]
 name = "nekobrowse"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 description = "A fast, private Windows browser with tabs, ad blocking, a password vault and a modern UI."
 license = "MIT"
